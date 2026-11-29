@@ -17,8 +17,8 @@
 | 004 | 03.2 Procurement | `phase03/004-purchase-order-lifecycle` | `phase03/003-purchase-requisitions` | `bc52a53` | #32 | https://github.com/januka-karunakaran/PulseCare/pull/32 | 5/5 Passed | In Progress | Active PR |
 | 005 | 03.2 Procurement | `phase03/005-goods-receipt-inventory` | `phase03/004-purchase-order-lifecycle` | `bac2584` | #33 | https://github.com/januka-karunakaran/PulseCare/pull/33 | 5/5 Passed | In Progress | Active PR |
 | 006 | 03.2 Procurement | `phase03/006-returns-recalls-disposal` | `phase03/005-goods-receipt-inventory` | `382449e` | #34 | https://github.com/januka-karunakaran/PulseCare/pull/34 | 4/4 Passed | Complete | Active PR |
-| 007 | 03.2 Procurement | `phase03/007-inventory-valuation-analytics` | `phase03/006-returns-recalls-disposal` | - | - | - | - | - | Planned |
-| 008 | 03.2 Procurement | `phase03/008-pharmacy-procurement-frontend` | `phase03/007-inventory-valuation-analytics` | - | - | - | - | - | Planned |
+| 007 | 03.2 Procurement | `phase03/007-inventory-valuation-analytics` | `phase03/006-returns-recalls-disposal` | `cc1ec26` | #35 | https://github.com/januka-karunakaran/PulseCare/pull/35 | 3/3 Passed | Complete | Active PR |
+| 008 | 03.2 Procurement | `phase03/008-pharmacy-procurement-frontend` | `phase03/007-inventory-valuation-analytics` | Pending | Pending | Pending | Build Passed | In Progress | Active Development |
 | 009 | 03.3 Rostering | `phase03/009-staff-availability-leave` | `phase03/008-pharmacy-procurement-frontend` | - | - | - | - | - | Planned |
 | 010 | 03.3 Rostering | `phase03/010-shift-roster-conflict-engine` | `phase03/009-staff-availability-leave` | - | - | - | - | - | Planned |
 | 011 | 03.3 Rostering | `phase03/011-roster-publish-swaps` | `phase03/010-shift-roster-conflict-engine` | - | - | - | - | - | Planned |
@@ -38,6 +38,6 @@
 ---
 
 ## Active State
-- **Current Increment:** 007
-- **Current Branch:** `phase03/007-inventory-valuation-analytics`
-- **Next Action:** Implement inventory valuation, supplier fulfillment analytics, safe CSV export, verify unit tests, push, and open PR #35 targeting `phase03/006-returns-recalls-disposal`.
+- **Current Increment:** 008
+- **Current Branch:** `phase03/008-pharmacy-procurement-frontend`
+- **Next Action:** Commit frontend procurement routes and services, push branch, open PR #36 targeting `phase03/007-inventory-valuation-analytics`, and proceed to Workstream 03.3 (Increment 009).
