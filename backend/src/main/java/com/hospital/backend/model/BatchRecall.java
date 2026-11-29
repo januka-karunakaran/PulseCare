@@ -39,6 +39,8 @@ public class BatchRecall {
 
     private String batchNumber;
 
+    private String supplierId;
+
     private String reason;
 
     @Builder.Default
