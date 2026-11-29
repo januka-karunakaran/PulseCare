@@ -19,5 +19,7 @@ public interface BatchRecallRepository extends MongoRepository<BatchRecall, Stri
 
     Page<BatchRecall> findByStatus(RecallStatus status, Pageable pageable);
 
+    long countBySupplierId(String supplierId);
+
     long count();
 }

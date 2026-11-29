@@ -15,5 +15,7 @@ public interface SupplierReturnRepository extends MongoRepository<SupplierReturn
 
     Page<SupplierReturn> findBySupplierId(String supplierId, Pageable pageable);
 
+    long countBySupplierId(String supplierId);
+
     long count();
 }
