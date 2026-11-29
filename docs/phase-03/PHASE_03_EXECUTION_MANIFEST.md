@@ -12,8 +12,8 @@
 | Incr | Workstream | Branch | Base Branch | Commit SHA | PR # | PR URL | Local Tests | CI Conclusion | Status |
 |:---:|:---|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
 | 001 | CI Foundation | `phase03/001-ci-stack-foundation` | `main` | `d50bf2f` | #29 | https://github.com/januka-karunakaran/PulseCare/pull/29 | Local Passed | In Progress | Active PR |
-| 002 | 03.2 Procurement | `phase03/002-supplier-domain-api` | `phase03/001-ci-stack-foundation` | Pending | Pending | Pending | 15/15 Passed | Pending | In Progress |
-| 003 | 03.2 Procurement | `phase03/003-purchase-requisitions` | `phase03/002-supplier-domain-api` | - | - | - | - | - | Planned |
+| 002 | 03.2 Procurement | `phase03/002-supplier-domain-api` | `phase03/001-ci-stack-foundation` | `4d07da4` | #30 | https://github.com/januka-karunakaran/PulseCare/pull/30 | 15/15 Passed | In Progress | Active PR |
+| 003 | 03.2 Procurement | `phase03/003-purchase-requisitions` | `phase03/002-supplier-domain-api` | Pending | Pending | Pending | 6/6 Passed | Pending | In Progress |
 | 004 | 03.2 Procurement | `phase03/004-purchase-order-lifecycle` | `phase03/003-purchase-requisitions` | - | - | - | - | - | Planned |
 | 005 | 03.2 Procurement | `phase03/005-goods-receipt-inventory` | `phase03/004-purchase-order-lifecycle` | - | - | - | - | - | Planned |
 | 006 | 03.2 Procurement | `phase03/006-returns-recalls-disposal` | `phase03/005-goods-receipt-inventory` | - | - | - | - | - | Planned |
