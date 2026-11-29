@@ -39,6 +39,10 @@ public class PharmacyStockMovement {
 
     private String unit;
 
+    private java.math.BigDecimal unitCost;
+
+    private java.math.BigDecimal totalCost;
+
     private String referenceType;
 
     private String referenceId;

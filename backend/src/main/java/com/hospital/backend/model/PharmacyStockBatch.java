@@ -11,6 +11,7 @@ import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 
 @Document(collection = "pharmacy_stock_batches")
@@ -50,6 +51,12 @@ public class PharmacyStockBatch {
     private String stockUnit;
 
     private String storageLocation;
+
+    private BigDecimal unitCost;
+
+    private String purchaseOrderId;
+
+    private String grnId;
 
     private BatchStatus status;
 
