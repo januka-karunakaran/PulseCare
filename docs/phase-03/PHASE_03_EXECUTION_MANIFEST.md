@@ -19,8 +19,8 @@
 | 006 | 03.2 Procurement | `phase03/006-returns-recalls-disposal` | `phase03/005-goods-receipt-inventory` | `382449e` | #34 | https://github.com/januka-karunakaran/PulseCare/pull/34 | 4/4 Passed | Complete | Active PR |
 | 007 | 03.2 Procurement | `phase03/007-inventory-valuation-analytics` | `phase03/006-returns-recalls-disposal` | `514cdb1` | #35 | https://github.com/januka-karunakaran/PulseCare/pull/35 | 10/10 Passed | SUCCESS | Verified Clean |
 | 008 | 03.2 Procurement | `phase03/008-pharmacy-procurement-frontend` | `phase03/007-inventory-valuation-analytics` | `715c534` | #36 | https://github.com/januka-karunakaran/PulseCare/pull/36 | Build Passed | SUCCESS | Verified Clean |
-| 009 | 03.3 Rostering | `phase03/009-staff-availability-leave` | `phase03/008-pharmacy-procurement-frontend` | Pending | Pending | Pending | - | In Progress | Active Development |
-| 010 | 03.3 Rostering | `phase03/010-shift-roster-conflict-engine` | `phase03/009-staff-availability-leave` | - | - | - | - | - | Planned |
+| 009 | 03.3 Rostering | `phase03/009-staff-availability-leave` | `phase03/008-pharmacy-procurement-frontend` | `07065db` | #37 | https://github.com/januka-karunakaran/PulseCare/pull/37 | 4/4 Passed | Complete | Active PR |
+| 010 | 03.3 Rostering | `phase03/010-shift-roster-conflict-engine` | `phase03/009-staff-availability-leave` | Pending | Pending | Pending | - | In Progress | Active Development |
 | 011 | 03.3 Rostering | `phase03/011-roster-publish-swaps` | `phase03/010-shift-roster-conflict-engine` | - | - | - | - | - | Planned |
 | 012 | 03.3 Rostering | `phase03/012-coverage-analytics` | `phase03/011-roster-publish-swaps` | - | - | - | - | - | Planned |
 | 013 | 03.3 Rostering | `phase03/013-staff-rostering-frontend` | `phase03/012-coverage-analytics` | - | - | - | - | - | Planned |
@@ -38,6 +38,6 @@
 ---
 
 ## Active State
-- **Current Increment:** 009
-- **Current Branch:** `phase03/009-staff-availability-leave`
-- **Next Action:** Implement Staff Profile, Staff Availability, and Leave Request domain model with manager approval workflow and conflict guards.
+- **Current Increment:** 010
+- **Current Branch:** `phase03/010-shift-roster-conflict-engine`
+- **Next Action:** Implement Shift Template, Shift Assignment, Roster Period, UTC interval validation with Asia/Colombo representation, overlap & rest interval conflict engine.
