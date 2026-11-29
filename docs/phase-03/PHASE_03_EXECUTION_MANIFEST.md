@@ -1,0 +1,43 @@
+# PulseCare 2.0 — Phase 03: Live Execution Manifest
+
+**Baseline Main SHA:** `ae032520a5cd35ab5c893ac966a545e9db399a8d`  
+**Prior Reference:** PR #28 (Merged on Nov 28, 2026 - Fail-Closed Billing Transaction Hardening)  
+**Workflow Model:** Stacked Pull Requests (Sequential, Dependent, No Auto-Merge)  
+**Last Updated:** 2026-11-29T16:58:00+05:30  
+
+---
+
+## Stack Progress Table
+
+| Incr | Workstream | Branch | Base Branch | Commit SHA | PR # | PR URL | Local Tests | CI Conclusion | Status |
+|:---:|:---|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| 001 | CI Foundation | `phase03/001-ci-stack-foundation` | `main` | Pending | Pending | Pending | Pending | Pending | In Progress |
+| 002 | 03.2 Procurement | `phase03/002-supplier-domain-api` | `phase03/001-ci-stack-foundation` | - | - | - | - | - | Planned |
+| 003 | 03.2 Procurement | `phase03/003-purchase-requisitions` | `phase03/002-supplier-domain-api` | - | - | - | - | - | Planned |
+| 004 | 03.2 Procurement | `phase03/004-purchase-order-lifecycle` | `phase03/003-purchase-requisitions` | - | - | - | - | - | Planned |
+| 005 | 03.2 Procurement | `phase03/005-goods-receipt-inventory` | `phase03/004-purchase-order-lifecycle` | - | - | - | - | - | Planned |
+| 006 | 03.2 Procurement | `phase03/006-returns-recalls-disposal` | `phase03/005-goods-receipt-inventory` | - | - | - | - | - | Planned |
+| 007 | 03.2 Procurement | `phase03/007-inventory-valuation-analytics` | `phase03/006-returns-recalls-disposal` | - | - | - | - | - | Planned |
+| 008 | 03.2 Procurement | `phase03/008-pharmacy-procurement-frontend` | `phase03/007-inventory-valuation-analytics` | - | - | - | - | - | Planned |
+| 009 | 03.3 Rostering | `phase03/009-staff-availability-leave` | `phase03/008-pharmacy-procurement-frontend` | - | - | - | - | - | Planned |
+| 010 | 03.3 Rostering | `phase03/010-shift-roster-conflict-engine` | `phase03/009-staff-availability-leave` | - | - | - | - | - | Planned |
+| 011 | 03.3 Rostering | `phase03/011-roster-publish-swaps` | `phase03/010-shift-roster-conflict-engine` | - | - | - | - | - | Planned |
+| 012 | 03.3 Rostering | `phase03/012-coverage-analytics` | `phase03/011-roster-publish-swaps` | - | - | - | - | - | Planned |
+| 013 | 03.3 Rostering | `phase03/013-staff-rostering-frontend` | `phase03/012-coverage-analytics` | - | - | - | - | - | Planned |
+| 014 | 03.4 Coordination | `phase03/014-clinical-task-domain` | `phase03/013-staff-rostering-frontend` | - | - | - | - | - | Planned |
+| 015 | 03.4 Coordination | `phase03/015-clinical-handoffs` | `phase03/014-clinical-task-domain` | - | - | - | - | - | Planned |
+| 016 | 03.4 Coordination | `phase03/016-clinical-checklists` | `phase03/015-clinical-handoffs` | - | - | - | - | - | Planned |
+| 017 | 03.4 Coordination | `phase03/017-escalation-alerts-outbox` | `phase03/016-clinical-checklists` | - | - | - | - | - | Planned |
+| 018 | 03.4 Coordination | `phase03/018-clinical-coordination-frontend` | `phase03/017-escalation-alerts-outbox` | - | - | - | - | - | Planned |
+| 019 | 03.5 Hardening | `phase03/019-enterprise-security-matrix` | `phase03/018-clinical-coordination-frontend` | - | - | - | - | - | Planned |
+| 020 | 03.5 Hardening | `phase03/020-audit-redaction-hardening` | `phase03/019-enterprise-security-matrix` | - | - | - | - | - | Planned |
+| 021 | 03.5 Hardening | `phase03/021-backup-restore-continuity` | `phase03/020-audit-redaction-hardening` | - | - | - | - | - | Planned |
+| 022 | 03.5 Hardening | `phase03/022-observability-performance` | `phase03/021-backup-restore-continuity` | - | - | - | - | - | Planned |
+| 023 | 03.5 Hardening | `phase03/023-final-phase03-verification` | `phase03/022-observability-performance` | - | - | - | - | - | Planned |
+
+---
+
+## Active State
+- **Current Increment:** 001
+- **Current Branch:** `phase03/001-ci-stack-foundation`
+- **Next Action:** Push branch, open PR #1 targeting `main`, verify CI pipeline initiation, and proceed to Increment 002.
