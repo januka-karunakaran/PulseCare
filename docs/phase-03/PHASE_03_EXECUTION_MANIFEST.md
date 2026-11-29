@@ -16,7 +16,7 @@
 | 003 | 03.2 Procurement | `phase03/003-purchase-requisitions` | `phase03/002-supplier-domain-api` | `d66a459` | #31 | https://github.com/januka-karunakaran/PulseCare/pull/31 | 6/6 Passed | In Progress | Active PR |
 | 004 | 03.2 Procurement | `phase03/004-purchase-order-lifecycle` | `phase03/003-purchase-requisitions` | `bc52a53` | #32 | https://github.com/januka-karunakaran/PulseCare/pull/32 | 5/5 Passed | In Progress | Active PR |
 | 005 | 03.2 Procurement | `phase03/005-goods-receipt-inventory` | `phase03/004-purchase-order-lifecycle` | `bac2584` | #33 | https://github.com/januka-karunakaran/PulseCare/pull/33 | 5/5 Passed | In Progress | Active PR |
-| 006 | 03.2 Procurement | `phase03/006-returns-recalls-disposal` | `phase03/005-goods-receipt-inventory` | Pending | Pending | Pending | 4/4 Passed | Pending | In Progress |
+| 006 | 03.2 Procurement | `phase03/006-returns-recalls-disposal` | `phase03/005-goods-receipt-inventory` | `382449e` | #34 | https://github.com/januka-karunakaran/PulseCare/pull/34 | 4/4 Passed | Complete | Active PR |
 | 007 | 03.2 Procurement | `phase03/007-inventory-valuation-analytics` | `phase03/006-returns-recalls-disposal` | - | - | - | - | - | Planned |
 | 008 | 03.2 Procurement | `phase03/008-pharmacy-procurement-frontend` | `phase03/007-inventory-valuation-analytics` | - | - | - | - | - | Planned |
 | 009 | 03.3 Rostering | `phase03/009-staff-availability-leave` | `phase03/008-pharmacy-procurement-frontend` | - | - | - | - | - | Planned |
@@ -38,6 +38,6 @@
 ---
 
 ## Active State
-- **Current Increment:** 001
-- **Current Branch:** `phase03/001-ci-stack-foundation`
-- **Next Action:** Push branch, open PR #1 targeting `main`, verify CI pipeline initiation, and proceed to Increment 002.
+- **Current Increment:** 007
+- **Current Branch:** `phase03/007-inventory-valuation-analytics`
+- **Next Action:** Implement inventory valuation, supplier fulfillment analytics, safe CSV export, verify unit tests, push, and open PR #35 targeting `phase03/006-returns-recalls-disposal`.

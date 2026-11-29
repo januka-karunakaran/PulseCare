@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PharmacyStockBatchRepository extends MongoRepository<PharmacyStockBatch, String> {
+    List<PharmacyStockBatch> findByStatus(BatchStatus status);
     List<PharmacyStockBatch> findByMedicineId(String medicineId);
     List<PharmacyStockBatch> findByMedicineIdAndStatus(String medicineId, BatchStatus status);
     List<PharmacyStockBatch> findByMedicineIdAndStatusAndExpiryDateAfterOrderByExpiryDateAsc(
