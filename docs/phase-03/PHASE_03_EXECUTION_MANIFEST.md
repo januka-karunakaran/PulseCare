@@ -21,8 +21,8 @@
 | 008 | 03.2 Procurement | `phase03/008-pharmacy-procurement-frontend` | `phase03/007-inventory-valuation-analytics` | `715c534` | #36 | https://github.com/januka-karunakaran/PulseCare/pull/36 | Build Passed | SUCCESS | Verified Clean |
 | 009 | 03.3 Rostering | `phase03/009-staff-availability-leave` | `phase03/008-pharmacy-procurement-frontend` | `07065db` | #37 | https://github.com/januka-karunakaran/PulseCare/pull/37 | 4/4 Passed | Complete | Active PR |
 | 010 | 03.3 Rostering | `phase03/010-shift-roster-conflict-engine` | `phase03/009-staff-availability-leave` | `3b2d2e4` | #38 | https://github.com/januka-karunakaran/PulseCare/pull/38 | 3/3 Passed | Complete | Active PR |
-| 011 | 03.3 Rostering | `phase03/011-roster-publish-swaps` | `phase03/010-shift-roster-conflict-engine` | Pending | Pending | Pending | - | In Progress | Active Development |
-| 012 | 03.3 Rostering | `phase03/012-coverage-analytics` | `phase03/011-roster-publish-swaps` | - | - | - | - | - | Planned |
+| 011 | 03.3 Rostering | `phase03/011-roster-publish-swaps` | `phase03/010-shift-roster-conflict-engine` | `d2baa63` | #39 | https://github.com/januka-karunakaran/PulseCare/pull/39 | 2/2 Passed | Complete | Active PR |
+| 012 | 03.3 Rostering | `phase03/012-coverage-analytics` | `phase03/011-roster-publish-swaps` | Pending | Pending | Pending | - | In Progress | Active Development |
 | 013 | 03.3 Rostering | `phase03/013-staff-rostering-frontend` | `phase03/012-coverage-analytics` | - | - | - | - | - | Planned |
 | 014 | 03.4 Coordination | `phase03/014-clinical-task-domain` | `phase03/013-staff-rostering-frontend` | - | - | - | - | - | Planned |
 | 015 | 03.4 Coordination | `phase03/015-clinical-handoffs` | `phase03/014-clinical-task-domain` | - | - | - | - | - | Planned |
@@ -38,6 +38,6 @@
 ---
 
 ## Active State
-- **Current Increment:** 011
-- **Current Branch:** `phase03/011-roster-publish-swaps`
-- **Next Action:** Implement roster publishing workflow, peer shift swap requests, target staff acceptance, manager approval, and swap execution.
+- **Current Increment:** 012
+- **Current Branch:** `phase03/012-coverage-analytics`
+- **Next Action:** Implement Department Coverage Metrics, On-Call Roster Tracking, and Shift Reminder Outbox Events.
