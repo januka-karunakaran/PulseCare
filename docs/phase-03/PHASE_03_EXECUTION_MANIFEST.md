@@ -11,15 +11,15 @@
 
 | Incr | Workstream | Branch | Base Branch | Commit SHA | PR # | PR URL | Local Tests | CI Conclusion | Status |
 |:---:|:---|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| 001 | CI Foundation | `phase03/001-ci-stack-foundation` | `main` | Pending | Pending | Pending | Pending | Pending | In Progress |
-| 002 | 03.2 Procurement | `phase03/002-supplier-domain-api` | `phase03/001-ci-stack-foundation` | - | - | - | - | - | Planned |
-| 003 | 03.2 Procurement | `phase03/003-purchase-requisitions` | `phase03/002-supplier-domain-api` | - | - | - | - | - | Planned |
-| 004 | 03.2 Procurement | `phase03/004-purchase-order-lifecycle` | `phase03/003-purchase-requisitions` | - | - | - | - | - | Planned |
-| 005 | 03.2 Procurement | `phase03/005-goods-receipt-inventory` | `phase03/004-purchase-order-lifecycle` | - | - | - | - | - | Planned |
-| 006 | 03.2 Procurement | `phase03/006-returns-recalls-disposal` | `phase03/005-goods-receipt-inventory` | - | - | - | - | - | Planned |
-| 007 | 03.2 Procurement | `phase03/007-inventory-valuation-analytics` | `phase03/006-returns-recalls-disposal` | - | - | - | - | - | Planned |
-| 008 | 03.2 Procurement | `phase03/008-pharmacy-procurement-frontend` | `phase03/007-inventory-valuation-analytics` | - | - | - | - | - | Planned |
-| 009 | 03.3 Rostering | `phase03/009-staff-availability-leave` | `phase03/008-pharmacy-procurement-frontend` | - | - | - | - | - | Planned |
+| 001 | CI Foundation | `phase03/001-ci-stack-foundation` | `main` | `d50bf2f` | #29 | https://github.com/januka-karunakaran/PulseCare/pull/29 | Local Passed | In Progress | Active PR |
+| 002 | 03.2 Procurement | `phase03/002-supplier-domain-api` | `phase03/001-ci-stack-foundation` | `4d07da4` | #30 | https://github.com/januka-karunakaran/PulseCare/pull/30 | 15/15 Passed | In Progress | Active PR |
+| 003 | 03.2 Procurement | `phase03/003-purchase-requisitions` | `phase03/002-supplier-domain-api` | `d66a459` | #31 | https://github.com/januka-karunakaran/PulseCare/pull/31 | 6/6 Passed | In Progress | Active PR |
+| 004 | 03.2 Procurement | `phase03/004-purchase-order-lifecycle` | `phase03/003-purchase-requisitions` | `bc52a53` | #32 | https://github.com/januka-karunakaran/PulseCare/pull/32 | 5/5 Passed | In Progress | Active PR |
+| 005 | 03.2 Procurement | `phase03/005-goods-receipt-inventory` | `phase03/004-purchase-order-lifecycle` | `bac2584` | #33 | https://github.com/januka-karunakaran/PulseCare/pull/33 | 5/5 Passed | In Progress | Active PR |
+| 006 | 03.2 Procurement | `phase03/006-returns-recalls-disposal` | `phase03/005-goods-receipt-inventory` | `382449e` | #34 | https://github.com/januka-karunakaran/PulseCare/pull/34 | 4/4 Passed | Complete | Active PR |
+| 007 | 03.2 Procurement | `phase03/007-inventory-valuation-analytics` | `phase03/006-returns-recalls-disposal` | `514cdb1` | #35 | https://github.com/januka-karunakaran/PulseCare/pull/35 | 10/10 Passed | SUCCESS | Verified Clean |
+| 008 | 03.2 Procurement | `phase03/008-pharmacy-procurement-frontend` | `phase03/007-inventory-valuation-analytics` | `715c534` | #36 | https://github.com/januka-karunakaran/PulseCare/pull/36 | Build Passed | SUCCESS | Verified Clean |
+| 009 | 03.3 Rostering | `phase03/009-staff-availability-leave` | `phase03/008-pharmacy-procurement-frontend` | Pending | Pending | Pending | - | In Progress | Active Development |
 | 010 | 03.3 Rostering | `phase03/010-shift-roster-conflict-engine` | `phase03/009-staff-availability-leave` | - | - | - | - | - | Planned |
 | 011 | 03.3 Rostering | `phase03/011-roster-publish-swaps` | `phase03/010-shift-roster-conflict-engine` | - | - | - | - | - | Planned |
 | 012 | 03.3 Rostering | `phase03/012-coverage-analytics` | `phase03/011-roster-publish-swaps` | - | - | - | - | - | Planned |
@@ -38,6 +38,6 @@
 ---
 
 ## Active State
-- **Current Increment:** 001
-- **Current Branch:** `phase03/001-ci-stack-foundation`
-- **Next Action:** Push branch, open PR #1 targeting `main`, verify CI pipeline initiation, and proceed to Increment 002.
+- **Current Increment:** 009
+- **Current Branch:** `phase03/009-staff-availability-leave`
+- **Next Action:** Implement Staff Profile, Staff Availability, and Leave Request domain model with manager approval workflow and conflict guards.

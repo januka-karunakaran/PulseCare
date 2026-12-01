@@ -433,6 +433,31 @@ public class AuthorizationService {
         return user.getRole() == Role.ADMIN || user.getRole() == Role.PHARMACIST;
     }
 
+    public boolean canViewSuppliers() {
+        User user = getCurrentUser();
+        return user.getRole() == Role.ADMIN || user.getRole() == Role.PHARMACIST;
+    }
+
+    public boolean canManageSuppliers() {
+        User user = getCurrentUser();
+        return user.getRole() == Role.ADMIN || user.getRole() == Role.PHARMACIST;
+    }
+
+    public boolean canApproveSuppliers() {
+        User user = getCurrentUser();
+        return user.getRole() == Role.ADMIN;
+    }
+
+    public boolean canManageProcurement() {
+        User user = getCurrentUser();
+        return user.getRole() == Role.ADMIN || user.getRole() == Role.PHARMACIST;
+    }
+
+    public boolean canApproveProcurement() {
+        User user = getCurrentUser();
+        return user.getRole() == Role.ADMIN;
+    }
+
     public boolean canAccessDispense(String patientId, String doctorId) {
         if (patientId == null) return false;
         User user = getCurrentUser();
