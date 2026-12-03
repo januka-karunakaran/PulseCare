@@ -22,8 +22,8 @@
 | 009 | 03.3 Rostering | `phase03/009-staff-availability-leave` | `phase03/008-pharmacy-procurement-frontend` | `07065db` | #37 | https://github.com/januka-karunakaran/PulseCare/pull/37 | 4/4 Passed | Complete | Active PR |
 | 010 | 03.3 Rostering | `phase03/010-shift-roster-conflict-engine` | `phase03/009-staff-availability-leave` | `3b2d2e4` | #38 | https://github.com/januka-karunakaran/PulseCare/pull/38 | 3/3 Passed | Complete | Active PR |
 | 011 | 03.3 Rostering | `phase03/011-roster-publish-swaps` | `phase03/010-shift-roster-conflict-engine` | `d2baa63` | #39 | https://github.com/januka-karunakaran/PulseCare/pull/39 | 2/2 Passed | Complete | Active PR |
-| 012 | 03.3 Rostering | `phase03/012-coverage-analytics` | `phase03/011-roster-publish-swaps` | Pending | Pending | Pending | - | In Progress | Active Development |
-| 013 | 03.3 Rostering | `phase03/013-staff-rostering-frontend` | `phase03/012-coverage-analytics` | - | - | - | - | - | Planned |
+| 012 | 03.3 Rostering | `phase03/012-coverage-analytics` | `phase03/011-roster-publish-swaps` | `3d49ebd` | #41 | https://github.com/januka-karunakaran/PulseCare/pull/41 | 2/2 Passed | Complete | Active PR |
+| 013 | 03.3 Rostering | `phase03/013-staff-rostering-frontend` | `phase03/012-coverage-analytics` | Pending | Pending | Pending | - | In Progress | Active Development |
 | 014 | 03.4 Coordination | `phase03/014-clinical-task-domain` | `phase03/013-staff-rostering-frontend` | - | - | - | - | - | Planned |
 | 015 | 03.4 Coordination | `phase03/015-clinical-handoffs` | `phase03/014-clinical-task-domain` | - | - | - | - | - | Planned |
 | 016 | 03.4 Coordination | `phase03/016-clinical-checklists` | `phase03/015-clinical-handoffs` | - | - | - | - | - | Planned |
