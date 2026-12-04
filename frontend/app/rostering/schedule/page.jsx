@@ -10,10 +10,9 @@ export default function RosterSchedulePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const today = new Date().toISOString().split("T")[0];
-  const nextWeek = new Date(Date.now() + 6 * 86400000).toISOString().split("T")[0];
-
   useEffect(() => {
+    const today = new Date().toISOString().split("T")[0];
+    const nextWeek = new Date(Date.now() + 6 * 86400000).toISOString().split("T")[0];
     async function load() {
       try {
         setLoading(true);
@@ -30,7 +29,7 @@ export default function RosterSchedulePage() {
       }
     }
     load();
-  }, [department, today, nextWeek]);
+  }, [department]);
 
   return (
     <div className="p-6 space-y-6">
