@@ -1,5 +1,6 @@
 # Backend .dockerignore
-target/
+target/*
+!target/app.jar
 .git
 .gitignore
 *.md
