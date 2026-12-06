@@ -30,8 +30,8 @@
 | 017 | 03.4 Coordination | `phase03/017-escalation-alerts-outbox` | `phase03/016-clinical-checklists` | `d5c6b7b` | #47 | https://github.com/januka-karunakaran/PulseCare/pull/47 | 1/1 Passed | Complete | Active PR |
 | 018 | 03.4 Coordination | `phase03/018-clinical-coordination-frontend` | `phase03/017-escalation-alerts-outbox` | `fc45d23` | #48 | https://github.com/januka-karunakaran/PulseCare/pull/48 | Build Passed | Complete | Active PR |
 | 019 | 03.5 Hardening | `phase03/019-enterprise-security-matrix` | `phase03/018-clinical-coordination-frontend` | `9b51cc7` | #49 | https://github.com/januka-karunakaran/PulseCare/pull/49 | 4/4 Passed | Complete | Active PR |
-| 020 | 03.5 Hardening | `phase03/020-audit-redaction-hardening` | `phase03/019-enterprise-security-matrix` | Pending | Pending | Pending | - | In Progress | Active Development |
-| 021 | 03.5 Hardening | `phase03/021-backup-restore-continuity` | `phase03/020-audit-redaction-hardening` | - | - | - | - | - | Planned |
+| 020 | 03.5 Hardening | `phase03/020-audit-redaction-hardening` | `phase03/019-enterprise-security-matrix` | `f619a1e` | #50 | https://github.com/januka-karunakaran/PulseCare/pull/50 | 1/1 Passed | Complete | Active PR |
+| 021 | 03.5 Hardening | `phase03/021-backup-restore-continuity` | `phase03/020-audit-redaction-hardening` | Pending | Pending | Pending | - | In Progress | Active Development |
 | 022 | 03.5 Hardening | `phase03/022-observability-performance` | `phase03/021-backup-restore-continuity` | - | - | - | - | - | Planned |
 | 023 | 03.5 Hardening | `phase03/023-final-phase03-verification` | `phase03/022-observability-performance` | - | - | - | - | - | Planned |
 
