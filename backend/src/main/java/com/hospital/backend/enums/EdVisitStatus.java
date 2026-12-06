@@ -1,0 +1,17 @@
+package com.hospital.backend.enums;
+
+public enum EdVisitStatus {
+    REGISTERED,
+    AWAITING_TRIAGE,
+    IN_TRIAGE,
+    WAITING,
+    UNDER_ASSESSMENT,
+    UNDER_TREATMENT,
+    OBSERVATION,
+    DISPOSITION_REQUESTED,
+    DISCHARGED,
+    ADMITTED,
+    TRANSFERRED,
+    LEFT_BEFORE_COMPLETION,
+    CANCELLED
+}
