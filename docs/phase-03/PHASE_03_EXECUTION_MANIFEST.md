@@ -26,9 +26,9 @@
 | 013 | 03.3 Rostering | `phase03/013-staff-rostering-frontend` | `phase03/012-coverage-analytics` | `25b3e97` | #43 | https://github.com/januka-karunakaran/PulseCare/pull/43 | Build Passed | Complete | Active PR |
 | 014 | 03.4 Coordination | `phase03/014-clinical-task-domain` | `phase03/013-staff-rostering-frontend` | `bf0089e` | #44 | https://github.com/januka-karunakaran/PulseCare/pull/44 | 1/1 Passed | Complete | Active PR |
 | 015 | 03.4 Coordination | `phase03/015-clinical-handoffs` | `phase03/014-clinical-task-domain` | `d40b36e` | #45 | https://github.com/januka-karunakaran/PulseCare/pull/45 | 1/1 Passed | Complete | Active PR |
-| 016 | 03.4 Coordination | `phase03/016-clinical-checklists` | `phase03/015-clinical-handoffs` | Pending | Pending | Pending | - | In Progress | Active Development |
-| 017 | 03.4 Coordination | `phase03/017-escalation-alerts-outbox` | `phase03/016-clinical-checklists` | - | - | - | - | - | Planned |
-| 018 | 03.4 Coordination | `phase03/018-clinical-coordination-frontend` | `phase03/017-escalation-alerts-outbox` | - | - | - | - | - | Planned |
+| 016 | 03.4 Coordination | `phase03/016-clinical-checklists` | `phase03/015-clinical-handoffs` | `5abb01f` | #46 | https://github.com/januka-karunakaran/PulseCare/pull/46 | 1/1 Passed | Complete | Active PR |
+| 017 | 03.4 Coordination | `phase03/017-escalation-alerts-outbox` | `phase03/016-clinical-checklists` | `d5c6b7b` | #47 | https://github.com/januka-karunakaran/PulseCare/pull/47 | 1/1 Passed | Complete | Active PR |
+| 018 | 03.4 Coordination | `phase03/018-clinical-coordination-frontend` | `phase03/017-escalation-alerts-outbox` | Pending | Pending | Pending | - | In Progress | Active Development |
 | 019 | 03.5 Hardening | `phase03/019-enterprise-security-matrix` | `phase03/018-clinical-coordination-frontend` | - | - | - | - | - | Planned |
 | 020 | 03.5 Hardening | `phase03/020-audit-redaction-hardening` | `phase03/019-enterprise-security-matrix` | - | - | - | - | - | Planned |
 | 021 | 03.5 Hardening | `phase03/021-backup-restore-continuity` | `phase03/020-audit-redaction-hardening` | - | - | - | - | - | Planned |
