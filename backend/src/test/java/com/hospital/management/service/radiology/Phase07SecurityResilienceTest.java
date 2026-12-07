@@ -1,7 +1,7 @@
 package com.hospital.management.service.radiology;
 
-import com.hospital.management.service.radiology.dicom.MetadataOnlyDicomWebAdapter;
-import com.hospital.management.util.PhiRedactionUtil;
+import com.hospital.backend.service.impl.MetadataOnlyDicomWebAdapter;
+import com.hospital.backend.util.PhiRedactionUtil;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
