@@ -12,7 +12,7 @@ class Phase07SecurityResilienceTest {
     @Test
     void metadataOnlyAdapterReportsNotConfigured() {
         MetadataOnlyDicomWebAdapter adapter = new MetadataOnlyDicomWebAdapter();
-        assertEquals("NOT_CONFIGURED_METADATA_ONLY", adapter.getAdapterStatus());
+        assertEquals("NOT_CONFIGURED_METADATA_ONLY", adapter.getMode());
     }
 
     @Test
