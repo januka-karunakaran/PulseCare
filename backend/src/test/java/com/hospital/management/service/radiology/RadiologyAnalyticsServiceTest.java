@@ -1,7 +1,7 @@
 package com.hospital.management.service.radiology;
 
 import com.hospital.management.dto.radiology.RadiologyAnalyticsSummaryDTO;
-import com.hospital.management.repository.radiology.RadiologyOrderRepository;
+import com.hospital.backend.repository.RadiologyOrderRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
