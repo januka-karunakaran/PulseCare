@@ -55,4 +55,14 @@ public class RadiologyReportServiceImpl implements RadiologyReportService {
                 .amendmentOfReportId(original.getId())
                 .build());
     }
+
+    @Override
+    public RadiologyReport releaseToPatient(String reportId, String actorId) {
+        RadiologyReport report = repository.findById(reportId)
+                .orElseThrow(() -> new IllegalArgumentException("Report not found: " + reportId));
+        if ("DRAFT".equals(report.getStatus())) {
+            throw new IllegalStateException("Cannot release unsigned DRAFT report");
+        }
+        return report;
+    }
 }
