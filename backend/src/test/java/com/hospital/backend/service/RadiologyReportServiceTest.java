@@ -29,4 +29,11 @@ class RadiologyReportServiceTest {
         when(repository.findById("r1")).thenReturn(Optional.of(r));
         assertThrows(IllegalStateException.class, () -> service.signFinal("r1", "rad1"));
     }
+
+    @Test
+    void releaseToPatient_blocksUnsignedDraft() {
+        RadiologyReport r = RadiologyReport.builder().id("r1").status("DRAFT").build();
+        when(repository.findById("r1")).thenReturn(Optional.of(r));
+        assertThrows(IllegalStateException.class, () -> service.releaseToPatient("r1", "rad1"));
+    }
 }
