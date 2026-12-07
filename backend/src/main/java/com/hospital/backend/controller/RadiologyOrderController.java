@@ -40,4 +40,14 @@ public class RadiologyOrderController {
                 .anyMatch(a -> !a.getAuthority().equals("ROLE_PATIENT"));
         return ResponseEntity.ok(orderService.getOrderForActor(orderId, actor, isStaffOrAdmin));
     }
+
+    @PostMapping("/{orderId}/cancel")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
+    public ResponseEntity<RadiologyOrder> cancelOrder(
+            @PathVariable String orderId,
+            @RequestParam String reason,
+            Authentication authentication) {
+        String actor = authentication != null ? authentication.getName() : "system";
+        return ResponseEntity.ok(orderService.cancelOrder(orderId, reason, actor));
+    }
 }

@@ -30,4 +30,11 @@ class RadiologyOrderServiceTest {
         when(repository.findById("o1")).thenReturn(Optional.of(order));
         assertThrows(AccessDeniedException.class, () -> service.getOrderForActor("o1", "p2", false));
     }
+
+    @Test
+    void cancelOrder_blocksPerformedOrder() {
+        RadiologyOrder order = RadiologyOrder.builder().id("o1").status("PERFORMED").build();
+        when(repository.findById("o1")).thenReturn(Optional.of(order));
+        assertThrows(IllegalStateException.class, () -> service.cancelOrder("o1", "duplicate", "doc1"));
+    }
 }

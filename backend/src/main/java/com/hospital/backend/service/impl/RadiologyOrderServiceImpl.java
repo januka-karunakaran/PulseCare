@@ -47,4 +47,15 @@ public class RadiologyOrderServiceImpl implements RadiologyOrderService {
         }
         return order;
     }
+
+    @Override
+    public RadiologyOrder cancelOrder(String orderId, String reason, String actorId) {
+        RadiologyOrder order = repository.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Radiology order not found: " + orderId));
+        if ("PERFORMED".equals(order.getStatus()) || "REPORTED".equals(order.getStatus())) {
+            throw new IllegalStateException("Cannot cancel order in status: " + order.getStatus());
+        }
+        order.setStatus("CANCELLED");
+        return repository.save(order);
+    }
 }
