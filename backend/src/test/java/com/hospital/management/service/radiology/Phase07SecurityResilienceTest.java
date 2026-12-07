@@ -17,7 +17,8 @@ class Phase07SecurityResilienceTest {
 
     @Test
     void phiRedactionUtilRedactsSensitiveTokens() {
-        String redacted = PhiRedactionUtil.redact("Patient John Doe SSN 123-45-6789");
-        assertFalse(redacted.contains("123-45-6789"));
+        String redacted = PhiRedactionUtil.redact("Contact patient@example.com or 555-123-4567");
+        assertFalse(redacted.contains("patient@example.com"));
+        assertFalse(redacted.contains("555-123-4567"));
     }
 }
