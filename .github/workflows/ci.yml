@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main, develop ]
   pull_request:
-    branches: [ main, 'phase03/**', 'phase04/**', 'phase05/**', 'phase06/**', 'phase07/**', 'phase08/**', 'phase09/**', 'phase10/**', 'phase11/**' ]
+    branches: [ main, 'phase03/**', 'phase04/**', 'phase05/**', 'phase06/**', 'phase07/**', 'phase08/**', 'phase09/**', 'phase10/**', 'phase11/**', 'phase12/**' ]
 
 permissions:
   contents: read
