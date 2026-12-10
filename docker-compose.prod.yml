@@ -50,7 +50,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET environment variable is required}
       FRONTEND_URL: ${FRONTEND_URL:?FRONTEND_URL environment variable is required}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?CORS_ALLOWED_ORIGINS environment variable is required}
-      WS_ALLOWED_ORIGINS: ${WS_ALLOWED_ORIGINS:-${CORS_ALLOWED_ORIGINS}}
+      WS_ALLOWED_ORIGINS: ${WS_ALLOWED_ORIGINS:-${CORS_ALLOWED_ORIGINS:?CORS_ALLOWED_ORIGINS is required}}
     depends_on:
       mongodb:
         condition: service_healthy
