@@ -16,7 +16,7 @@ class Phase15SchemaEvolutionTest {
     @Test
     void databaseSchemaAuditServiceRunsOnCleanDatabase() {
         assertNotNull(databaseSchemaAuditService);
-        var audit = databaseSchemaAuditService.auditSchemas();
+        var audit = databaseSchemaAuditService.getRequiredUniqueCollections();
         assertNotNull(audit);
     }
 }
