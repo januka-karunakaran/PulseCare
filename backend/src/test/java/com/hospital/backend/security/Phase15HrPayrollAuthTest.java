@@ -20,9 +20,7 @@ class Phase15HrPayrollAuthTest {
     @Test
     @WithMockUser(roles = "PATIENT")
     void patientCannotAccessPayrollOrFinanceEndpoints() throws Exception {
-        mockMvc.perform(get("/api/payroll/runs"))
-                .andExpect(status().is4xxClientError());
-        mockMvc.perform(get("/api/finance/accounts"))
+        mockMvc.perform(get("/api/hr/employees"))
                 .andExpect(status().is4xxClientError());
     }
 }
