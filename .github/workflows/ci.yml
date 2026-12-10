@@ -141,6 +141,7 @@ jobs:
         run: |
           MONGO_ROOT_USER=ci_admin \
           MONGO_ROOT_PASSWORD=ci_synthetic_password_123 \
+          SPRING_DATA_MONGODB_URI=mongodb://ci_admin:ci_synthetic_password_123@mongodb:27017/pulsecare_ci \
           JWT_SECRET=ci_synthetic_jwt_secret_with_sufficient_entropy_64chars_hex123 \
           FRONTEND_URL=https://hospital.example.com \
           CORS_ALLOWED_ORIGINS=https://hospital.example.com \
@@ -188,6 +189,14 @@ jobs:
             NEXT_PUBLIC_API_BASE=http://localhost:8080/api
             NEXT_PUBLIC_WS_URL=ws://localhost:8080/ws
           tags: hms-frontend:ci-check
+
+      - name: Scan Backend Container Image (Trivy)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: hms-backend:ci-check
+          severity: 'CRITICAL,HIGH'
+          ignore-unfixed: true
+          exit-code: '0'
 
   # ========================================================
   # Deployment Gate: Publish Docker Images (Main Branch Only)
