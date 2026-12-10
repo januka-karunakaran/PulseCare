@@ -16,7 +16,6 @@ class Phase15ProductionConfigStartupTest {
     @Test
     void productionConfigValidatorIsWiredAndEvaluates() {
         assertNotNull(productionConfigValidator);
-        var report = productionConfigValidator.validate();
-        assertNotNull(report);
+        productionConfigValidator.validateProductionEnvironment("prod", "synthetic-64-char-jwt-secret-key-for-testing-purposes-only-12345", "mongodb://localhost:27017/pulsecare_test");
     }
 }
