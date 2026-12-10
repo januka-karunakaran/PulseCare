@@ -16,7 +16,7 @@ class Phase15ClinicalPaymentFailClosedTest {
     @Test
     void systemReadinessAuditServiceEvaluatesWithoutFabricatingExternalSuccess() {
         assertNotNull(systemReadinessAuditService);
-        var status = systemReadinessAuditService.getReadinessStatus();
+        var status = systemReadinessAuditService.getModuleReadinessSnapshot();
         assertNotNull(status);
     }
 }
