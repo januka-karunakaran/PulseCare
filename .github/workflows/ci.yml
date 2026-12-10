@@ -141,6 +141,7 @@ jobs:
         run: |
           MONGO_ROOT_USER=ci_admin \
           MONGO_ROOT_PASSWORD=ci_synthetic_password_123 \
+          SPRING_DATA_MONGODB_URI=mongodb://ci_admin:ci_synthetic_password_123@mongodb:27017/pulsecare_ci \
           JWT_SECRET=ci_synthetic_jwt_secret_with_sufficient_entropy_64chars_hex123 \
           FRONTEND_URL=https://hospital.example.com \
           CORS_ALLOWED_ORIGINS=https://hospital.example.com \
