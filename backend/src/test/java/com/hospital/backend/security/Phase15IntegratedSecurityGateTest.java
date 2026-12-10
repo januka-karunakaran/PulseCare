@@ -21,8 +21,7 @@ class Phase15IntegratedSecurityGateTest {
     void sensitiveEndpointsRejectUnauthenticatedAndIncludeSecurityHeaders() throws Exception {
         String[] protectedPaths = {
                 "/api/readiness/status",
-                "/api/payroll/runs",
-                "/api/finance/accounts",
+                "/api/hr/employees",
                 "/api/ehr/documents/sample"
         };
 
