@@ -177,6 +177,7 @@ jobs:
           context: ./backend
           file: ./backend/Dockerfile.ci-runtime
           push: false
+          load: true
           tags: hms-backend:ci-check
 
       - name: Validate Frontend Dockerfile Build
