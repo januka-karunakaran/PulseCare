@@ -5,7 +5,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
 class Phase15ProductionConfigStartupTest {
@@ -14,9 +16,19 @@ class Phase15ProductionConfigStartupTest {
     private ProductionConfigValidator productionConfigValidator;
 
     @Test
-    void productionConfigValidatorIsWiredAndEvaluates() {
+    void productionConfigValidatorIsWiredAndRejectsUnsafeProdDefaults() {
         assertNotNull(productionConfigValidator);
-        var report = productionConfigValidator.validate();
-        assertNotNull(report);
+        assertThrows(IllegalStateException.class, () ->
+                productionConfigValidator.validateProductionEnvironment(
+                        "prod",
+                        "short",
+                        "mongodb://localhost:27017/pulsecare"
+                ));
+        assertDoesNotThrow(() ->
+                productionConfigValidator.validateProductionEnvironment(
+                        "dev",
+                        "dev-secret",
+                        "mongodb://localhost:27017/pulsecare_dev"
+                ));
     }
 }
