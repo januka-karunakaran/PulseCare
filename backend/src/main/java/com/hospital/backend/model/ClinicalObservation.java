@@ -1,5 +1,7 @@
 package com.hospital.backend.model;
 
+import com.hospital.backend.enums.cdss.ConsciousnessLevel;
+import com.hospital.backend.enums.cdss.OxygenSaturationScale;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;
@@ -43,6 +45,13 @@ public class ClinicalObservation {
     private Double weightKg;           // kg (0.5 - 500.0)
     private Double heightCm;           // cm (20.0 - 300.0)
     private Integer painScore;         // 0 - 10
+
+    // NEWS2 / CDSS clinical context fields
+    private Boolean supplementalOxygen;
+    private OxygenSaturationScale oxygenSaturationScale;
+    private ConsciousnessLevel consciousnessLevel;
+    private String department;
+    private String observationSource;  // e.g. MANUAL_ENTRY
 
     private String clinicianNotes;
 
