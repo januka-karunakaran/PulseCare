@@ -5,6 +5,7 @@ import com.hospital.backend.enums.Role;
 import com.hospital.backend.model.ClinicalAuditLog;
 import com.hospital.backend.repository.ClinicalAuditLogRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -42,6 +43,6 @@ public class CdssAuditService {
     }
 
     public List<ClinicalAuditLog> getPatientCdssAudit(String patientId) {
-        return auditLogRepository.findByPatientIdOrderByOccurredAtDesc(patientId);
+        return auditLogRepository.findByPatientIdOrderByOccurredAtDesc(patientId, PageRequest.of(0, 100)).getContent();
     }
 }
