@@ -21,7 +21,7 @@ class FhirEncounterObservationMapperTest {
         Instant t0 = Instant.parse("2026-12-28T09:00:00Z");
         Map<String, Object> fhir = mapper.toFhirEncounter(ClinicalEncounter.builder()
                 .id("enc-1").patientId("pat-1").doctorId("doc-1")
-                .encounterType(EncounterType.OUTPATIENT).status(EncounterStatus.COMPLETED)
+                .encounterType(EncounterType.OUTPATIENT).status(EncounterStatus.SIGNED)
                 .visitStartedAt(t0).build());
         assertEquals("Encounter", fhir.get("resourceType"));
         assertNotNull(fhir.get("period"));
