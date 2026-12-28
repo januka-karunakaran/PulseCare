@@ -31,6 +31,8 @@ class LisResultPublicationServiceTest {
     @Mock
     private LabResultVerificationRecordRepository verificationRepository;
     @Mock
+    private LisQualityControlWorkflowService qcWorkflowService;
+    @Mock
     private AuthorizationService authz;
     @Mock
     private ClinicalAuditService auditService;
