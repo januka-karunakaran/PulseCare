@@ -2,6 +2,7 @@ package com.hospital.backend.model;
 
 import com.hospital.backend.enums.LabOrderStatus;
 import com.hospital.backend.enums.OrderPriority;
+import com.hospital.backend.enums.lis.LisDepartment;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -56,6 +57,14 @@ public class LabOrder {
     private Instant orderedAt;
 
     private String orderedByUserId;
+
+    private LisDepartment primaryDepartment;
+
+    private String facilityId;
+
+    private Instant acceptedAt;
+
+    private String acceptedByUserId;
 
     private Instant cancelledAt;
 
