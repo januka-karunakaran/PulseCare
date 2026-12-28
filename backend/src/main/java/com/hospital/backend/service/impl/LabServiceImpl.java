@@ -61,6 +61,12 @@ public class LabServiceImpl implements LabService {
                 .collectionInstructions(request.getCollectionInstructions())
                 .defaultUnit(request.getDefaultUnit())
                 .referenceRangeMetadata(request.getReferenceRangeMetadata())
+                .department(request.getDepartment())
+                .resultType(request.getResultType())
+                .loincCode(request.getLoincCode())
+                .expectedTurnaroundMinutes(request.getExpectedTurnaroundMinutes())
+                .requiresQc(Boolean.TRUE.equals(request.getRequiresQc()))
+                .criticalRuleRequired(Boolean.TRUE.equals(request.getCriticalRuleRequired()))
                 .active(true)
                 .createdAt(Instant.now())
                 .updatedAt(Instant.now())
@@ -84,6 +90,12 @@ public class LabServiceImpl implements LabService {
         if (request.getCollectionInstructions() != null) def.setCollectionInstructions(request.getCollectionInstructions());
         if (request.getDefaultUnit() != null) def.setDefaultUnit(request.getDefaultUnit());
         if (request.getReferenceRangeMetadata() != null) def.setReferenceRangeMetadata(request.getReferenceRangeMetadata());
+        if (request.getDepartment() != null) def.setDepartment(request.getDepartment());
+        if (request.getResultType() != null) def.setResultType(request.getResultType());
+        if (request.getLoincCode() != null) def.setLoincCode(request.getLoincCode());
+        if (request.getExpectedTurnaroundMinutes() != null) def.setExpectedTurnaroundMinutes(request.getExpectedTurnaroundMinutes());
+        if (request.getRequiresQc() != null) def.setRequiresQc(request.getRequiresQc());
+        if (request.getCriticalRuleRequired() != null) def.setCriticalRuleRequired(request.getCriticalRuleRequired());
         if (request.getActive() != null) def.setActive(request.getActive());
 
         def.setUpdatedAt(Instant.now());
