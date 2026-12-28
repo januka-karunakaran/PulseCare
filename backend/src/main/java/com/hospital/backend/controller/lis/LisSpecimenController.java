@@ -2,6 +2,7 @@ package com.hospital.backend.controller.lis;
 
 import com.hospital.backend.dto.lis.LisCollectSpecimenRequest;
 import com.hospital.backend.model.LabSpecimen;
+import com.hospital.backend.service.lis.LisBarcodeService;
 import com.hospital.backend.service.lis.LisSpecimenCollectionService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 public class LisSpecimenController {
 
     private final LisSpecimenCollectionService collectionService;
+    private final LisBarcodeService barcodeService;
 
     @PostMapping("/orders/{orderId}/collect")
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
@@ -24,5 +26,23 @@ public class LisSpecimenController {
             @Valid @RequestBody LisCollectSpecimenRequest request
     ) {
         return new ResponseEntity<>(collectionService.collectSpecimen(orderId, request), HttpStatus.CREATED);
+    }
+
+    @PostMapping("/{specimenId}/barcode")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
+    public ResponseEntity<LabSpecimen> assignBarcode(
+            @PathVariable String specimenId,
+            @RequestParam(required = false) String barcode
+    ) {
+        return ResponseEntity.ok(barcodeService.assignOrGenerateBarcode(specimenId, barcode));
+    }
+
+    @GetMapping("/barcode/{barcodeValue}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
+    public ResponseEntity<LabSpecimen> lookupByBarcode(
+            @PathVariable String barcodeValue,
+            @RequestParam(required = false) String expectedPatientId
+    ) {
+        return ResponseEntity.ok(barcodeService.lookupByBarcode(barcodeValue, expectedPatientId));
     }
 }
