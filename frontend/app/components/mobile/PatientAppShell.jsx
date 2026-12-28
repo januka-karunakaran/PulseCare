@@ -5,6 +5,7 @@ import Link from "next/link";
 import Sidebar from "../Sidebar";
 import Topbar from "../Topbar";
 import { MobileContainer } from "./MobilePrimitives";
+import PatientMobileNav from "./PatientMobileNav";
 import { clearSession, getRefreshToken, getUser } from "@/utils/auth";
 import { logoutUser } from "@/services/authService";
 import { FaBars, FaTimes, FaSignOutAlt, FaUserCog } from "react-icons/fa";
@@ -123,6 +124,7 @@ export default function PatientAppShell({ title, subtitle, children, navSlot }) 
         <main id="patient-main-content" className="content-area">
           <MobileContainer>{children}</MobileContainer>
         </main>
+        <PatientMobileNav />
       </div>
     </div>
   );
