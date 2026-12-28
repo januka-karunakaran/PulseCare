@@ -1,5 +1,6 @@
 package com.hospital.backend.dto.lab;
 
+import com.hospital.backend.enums.lis.LisDepartment;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -29,4 +30,10 @@ public class CreateLabTestRequest {
     private String collectionInstructions;
     private String defaultUnit;
     private String referenceRangeMetadata;
+    private LisDepartment department;
+    private String resultType;
+    private String loincCode;
+    private Integer expectedTurnaroundMinutes;
+    private Boolean requiresQc;
+    private Boolean criticalRuleRequired;
 }
