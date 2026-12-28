@@ -2,6 +2,7 @@ package com.hospital.backend.controller.interop;
 
 import com.hospital.backend.model.interop.MpiMatchCandidate;
 import com.hospital.backend.model.interop.PatientExternalIdentifier;
+import com.hospital.backend.service.interop.MpiDuplicateInvestigationService;
 import com.hospital.backend.service.interop.MpiIdentityMatchingService;
 import com.hospital.backend.service.interop.MpiMatchReviewService;
 import com.hospital.backend.service.interop.PatientIdentifierService;
@@ -21,6 +22,7 @@ public class MpiController {
     private final PatientIdentifierService identifierService;
     private final MpiIdentityMatchingService matchingService;
     private final MpiMatchReviewService reviewService;
+    private final MpiDuplicateInvestigationService duplicateService;
 
     @PostMapping("/identifiers")
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
@@ -70,5 +72,11 @@ public class MpiController {
             @RequestParam String reason
     ) {
         return ResponseEntity.ok(reviewService.reviewCandidate(candidateId, confirmMatch, reason));
+    }
+
+    @PostMapping("/duplicates/scan")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
+    public ResponseEntity<List<MpiMatchCandidate>> scanDuplicates() {
+        return ResponseEntity.ok(duplicateService.scanPotentialDuplicates());
     }
 }
