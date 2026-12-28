@@ -5,6 +5,7 @@ import ProtectedRoute from "@/app/components/ProtectedRoute";
 import Sidebar from "@/app/components/Sidebar";
 import Topbar from "@/app/components/Topbar";
 import SilentLogin from "@/app/components/SilentLogin";
+import PatientAppShell from "@/app/components/mobile/PatientAppShell";
 import { apiFetch } from "@/services/api";
 import { saveSession, getUser } from "@/utils/auth";
 import { 
@@ -32,6 +33,35 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
+  const [prefs, setPrefs] = useState(() => {
+    if (typeof window === "undefined") {
+      return { language: "en", remindersEnabled: true, reducedMotion: false };
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem("pulsecare.preferences") || "{}");
+      return {
+        language: localStorage.getItem("pulsecare.locale") || saved.language || "en",
+        remindersEnabled: saved.remindersEnabled ?? true,
+        reducedMotion: saved.reducedMotion ?? false,
+      };
+    } catch {
+      return { language: "en", remindersEnabled: true, reducedMotion: false };
+    }
+  });
+
+  const handlePrefChange = (key, value) => {
+    setPrefs((prev) => {
+      const next = { ...prev, [key]: value };
+      if (typeof window !== "undefined") {
+        localStorage.setItem("pulsecare.preferences", JSON.stringify(next));
+        if (key === "language") {
+          localStorage.setItem("pulsecare.locale", value);
+          document.documentElement.lang = value;
+        }
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -103,29 +133,20 @@ export default function ProfilePage() {
       .toUpperCase();
   };
 
-  return (
-    <ProtectedRoute>
-      <SilentLogin />
-      <div className="app-layout">
-        <Sidebar />
-        <main className="app-main">
-          <Topbar />
+  const content = (
+    <div className="page-content">
+      {/* Header */}
+      <div className="page-header">
+        <h1>Account Settings</h1>
+        <p>Manage your personal profile details and preference settings</p>
+      </div>
 
-          <div className="page-content">
-            {/* Header */}
-            <div className="page-header">
-              <h1>Account Settings</h1>
-              <p>Manage your personal profile details and preference settings</p>
-            </div>
-
-            {/* Profile Content Area */}
-            <div className="card fade-in" style={{ padding: 0, overflow: "hidden", maxWidth: "900px", margin: "0 auto", width: "100%" }}>
-              
-              {/* Profile Banner */}
-              <div style={{ height: "140px", background: "linear-gradient(135deg, var(--blue-dark), var(--purple))", position: "relative" }}></div>
-              
-              {/* Profile Details Container */}
-              <div style={{ padding: "24px 32px 32px" }}>
+      {/* Profile Content Area */}
+      <div className="card fade-in" style={{ padding: 0, overflow: "hidden", maxWidth: "900px", margin: "0 auto", width: "100%" }}>
+        {/* Profile Banner */}
+        <div style={{ height: "140px", background: "linear-gradient(135deg, var(--blue-dark), var(--purple))", position: "relative" }}></div>
+        {/* Profile Details Container */}
+        <div style={{ padding: "24px 20px 32px" }}>
                 
                 {/* Profile Picture Header */}
                 <div style={{ display: "flex", gap: "24px", alignItems: "flex-end", marginTop: "-70px", marginBottom: "28px", flexWrap: "wrap" }}>
@@ -327,14 +348,53 @@ export default function ProfilePage() {
                     </div>
                   </div>
 
+                  {/* Mobile, Language & Accessibility Preferences (Non-PHI) */}
+                  <div className="grid-2" style={{ marginBottom: "24px", paddingTop: "20px", borderTop: "1px solid var(--border)" }}>
+                    <div>
+                      <label className="hms-label" htmlFor="pref-language">Preferred Language</label>
+                      <div className="search-bar" style={{ padding: "10px 12px" }}>
+                        <FaGlobe style={{ color: "var(--text-muted)" }} aria-hidden="true" />
+                        <select
+                          id="pref-language"
+                          value={prefs.language}
+                          onChange={(e) => handlePrefChange("language", e.target.value)}
+                          style={{ width: "100%", background: "transparent", border: "none", color: "var(--text-primary)", outline: "none" }}
+                        >
+                          <option value="en">English (EN)</option>
+                          <option value="ta">தமிழ் (TA)</option>
+                          <option value="si">සිංහල (SI)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: "10px" }}>
+                      <label style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "13px", color: "var(--text-primary)", minHeight: "44px", cursor: "pointer" }}>
+                        <input
+                          type="checkbox"
+                          checked={prefs.remindersEnabled}
+                          onChange={(e) => handlePrefChange("remindersEnabled", e.target.checked)}
+                        />
+                        <span>Enable in-app appointment &amp; medication reminders</span>
+                      </label>
+                      <label style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "13px", color: "var(--text-primary)", minHeight: "44px", cursor: "pointer" }}>
+                        <input
+                          type="checkbox"
+                          checked={prefs.reducedMotion}
+                          onChange={(e) => handlePrefChange("reducedMotion", e.target.checked)}
+                        />
+                        <span>Prefer reduced motion in mobile animations</span>
+                      </label>
+                    </div>
+                  </div>
+
                   {/* Actions */}
                   <div style={{ display: "flex", justifyContent: "flex-end", gap: "12px", borderTop: "1px solid var(--border)", paddingTop: "20px" }}>
                     <button
                       type="submit"
                       disabled={saving}
-                      className="btn btn-primary"
+                      className="btn btn-primary mobile-touch-target"
                     >
-                      <FaSave /> {saving ? "Saving Changes..." : "Save Profile"}
+                      <FaSave aria-hidden="true" /> {saving ? "Saving Changes..." : "Save Profile"}
                     </button>
                   </div>
                 </form>
@@ -342,8 +402,24 @@ export default function ProfilePage() {
               </div>
             </div>
           </div>
-        </main>
-      </div>
+  );
+
+  return (
+    <ProtectedRoute>
+      <SilentLogin />
+      {profile.role === "PATIENT" ? (
+        <PatientAppShell title="Account Settings" subtitle="Manage your personal profile details and preference settings">
+          {content}
+        </PatientAppShell>
+      ) : (
+        <div className="app-layout">
+          <Sidebar />
+          <main className="app-main">
+            <Topbar />
+            {content}
+          </main>
+        </div>
+      )}
     </ProtectedRoute>
   );
 }
