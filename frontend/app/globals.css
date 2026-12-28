@@ -499,3 +499,31 @@ textarea:focus-visible,
 [aria-invalid="true"] {
   border-color: #dc2626 !important;
 }
+
+/* ===== FEATURE 20: TAMIL & SINHALA UNICODE TYPOGRAPHY & WRAPPING ===== */
+html[lang="ta"] body {
+  font-family: "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+}
+
+html[lang="si"] body {
+  font-family: "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+}
+
+html[lang="ta"] h1,
+html[lang="ta"] h2,
+html[lang="ta"] h3,
+html[lang="ta"] p,
+html[lang="ta"] button,
+html[lang="ta"] a,
+html[lang="si"] h1,
+html[lang="si"] h2,
+html[lang="si"] h3,
+html[lang="si"] p,
+html[lang="si"] button,
+html[lang="si"] a {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.55;
+}
