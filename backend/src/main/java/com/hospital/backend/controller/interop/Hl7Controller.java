@@ -5,6 +5,7 @@ import com.hospital.backend.dto.interop.ParsedHl7Message;
 import com.hospital.backend.model.interop.Hl7MessageRecord;
 import com.hospital.backend.service.interop.hl7.Hl7InboundProcessingService;
 import com.hospital.backend.service.interop.hl7.Hl7MessageParserService;
+import com.hospital.backend.service.interop.hl7.Hl7OutboundGenerationService;
 import com.hospital.backend.service.interop.hl7.Hl7TransportGateway;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +22,7 @@ public class Hl7Controller {
     private final Hl7TransportGateway hl7Gateway;
     private final Hl7MessageParserService parserService;
     private final Hl7InboundProcessingService inboundService;
+    private final Hl7OutboundGenerationService outboundService;
 
     @GetMapping("/status")
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
@@ -47,5 +49,14 @@ public class Hl7Controller {
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
     public ResponseEntity<List<Hl7MessageRecord>> recentMessages() {
         return ResponseEntity.ok(inboundService.getRecentMessages());
+    }
+
+    @PostMapping("/outbound/lab-results/{resultId}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
+    public ResponseEntity<Hl7MessageRecord> generateOutboundOru(
+            @PathVariable String resultId,
+            @RequestParam(defaultValue = "PARTNER") String targetFacility
+    ) {
+        return ResponseEntity.ok(outboundService.generateOruR01(resultId, targetFacility));
     }
 }
