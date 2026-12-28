@@ -3,6 +3,7 @@ package com.hospital.backend.controller.interop;
 import com.hospital.backend.model.interop.MpiMatchCandidate;
 import com.hospital.backend.model.interop.PatientExternalIdentifier;
 import com.hospital.backend.service.interop.MpiIdentityMatchingService;
+import com.hospital.backend.service.interop.MpiMatchReviewService;
 import com.hospital.backend.service.interop.PatientIdentifierService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,6 +20,7 @@ public class MpiController {
 
     private final PatientIdentifierService identifierService;
     private final MpiIdentityMatchingService matchingService;
+    private final MpiMatchReviewService reviewService;
 
     @PostMapping("/identifiers")
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
@@ -52,5 +54,21 @@ public class MpiController {
     ) {
         return ResponseEntity.ok(matchingService.findCandidates(
                 identifierSystem, identifierValue, fullName, phone, gender, age));
+    }
+
+    @GetMapping("/candidates/pending")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
+    public ResponseEntity<List<MpiMatchCandidate>> pendingCandidates() {
+        return ResponseEntity.ok(reviewService.getPendingCandidates());
+    }
+
+    @PostMapping("/candidates/{candidateId}/review")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
+    public ResponseEntity<MpiMatchCandidate> reviewCandidate(
+            @PathVariable String candidateId,
+            @RequestParam boolean confirmMatch,
+            @RequestParam String reason
+    ) {
+        return ResponseEntity.ok(reviewService.reviewCandidate(candidateId, confirmMatch, reason));
     }
 }
