@@ -6,6 +6,7 @@ import {
   ROLE_KEY,
   USER_KEY,
 } from "./constants";
+import { clearAllSessionDrafts } from "./safeOfflinePrefs";
 
 export function saveSession(data) {
   if (typeof window === "undefined") return;
@@ -31,6 +32,7 @@ export function clearSession() {
   localStorage.removeItem(REFRESH_TOKEN_KEY);
   localStorage.removeItem(ROLE_KEY);
   localStorage.removeItem(USER_KEY);
+  clearAllSessionDrafts();
 }
 
 export function getToken() {
