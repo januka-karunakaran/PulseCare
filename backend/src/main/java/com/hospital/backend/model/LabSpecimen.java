@@ -1,6 +1,8 @@
 package com.hospital.backend.model;
 
 import com.hospital.backend.enums.SpecimenStatus;
+import com.hospital.backend.enums.lis.LisDepartment;
+import com.hospital.backend.enums.lis.LisSpecimenRejectionCategory;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -35,7 +37,21 @@ public class LabSpecimen {
 
     private String patientId;
 
+    private String encounterId;
+
     private String specimenType;
+
+    private String sourceSite;
+
+    private String containerType;
+
+    @Indexed(unique = true, sparse = true)
+    private String barcodeValue;
+
+    @Indexed(unique = true, sparse = true)
+    private String accessionNumber;
+
+    private LisDepartment department;
 
     private SpecimenStatus collectionStatus;
 
@@ -47,11 +63,21 @@ public class LabSpecimen {
 
     private String receivedByUserId;
 
+    private Instant accessionedAt;
+
+    private String accessionedByUserId;
+
     private Instant rejectedAt;
 
     private String rejectedByUserId;
 
+    private LisSpecimenRejectionCategory rejectionCategory;
+
     private String rejectionReason;
+
+    private String replacedSpecimenId;
+
+    private String replacementSpecimenId;
 
     private String notes;
 
