@@ -1,5 +1,6 @@
 import { ThemeProvider } from "./components/ThemeProvider";
 import { LocaleProvider } from "../i18n/LocaleContext";
+import ServiceWorkerRegister from "./components/mobile/ServiceWorkerRegister";
 import "./globals.css";
 
 export const metadata = {
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         <ThemeProvider>
           <LocaleProvider>
+            <ServiceWorkerRegister />
             {children}
           </LocaleProvider>
         </ThemeProvider>
