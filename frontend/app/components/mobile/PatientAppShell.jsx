@@ -6,12 +6,15 @@ import Sidebar from "../Sidebar";
 import Topbar from "../Topbar";
 import { MobileContainer } from "./MobilePrimitives";
 import PatientMobileNav from "./PatientMobileNav";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useLocale } from "@/i18n/LocaleContext";
 import { clearSession, getRefreshToken, getUser } from "@/utils/auth";
 import { logoutUser } from "@/services/authService";
 import { FaBars, FaTimes, FaSignOutAlt, FaUserCog } from "react-icons/fa";
 
 export default function PatientAppShell({ title, subtitle, children, navSlot }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { t } = useLocale();
   const user = getUser();
 
   const handleLogout = async () => {
@@ -69,11 +72,11 @@ export default function PatientAppShell({ title, subtitle, children, navSlot }) 
                 <div className="mt-4" onClick={() => setDrawerOpen(false)}>{navSlot}</div>
               ) : (
                 <nav aria-label="Mobile patient links" className="mt-4 space-y-1">
-                  <Link href="/patient/dashboard" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>Dashboard</Link>
-                  <Link href="/patient/my-appointments" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>My Appointments</Link>
-                  <Link href="/portal/records" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>Medical Records</Link>
-                  <Link href="/patient/my-prescriptions" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>Medications</Link>
-                  <Link href="/profile" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>Profile &amp; Preferences</Link>
+                  <Link href="/patient/dashboard" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>{t("nav.home")}</Link>
+                  <Link href="/patient/my-appointments" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>{t("nav.appointments")}</Link>
+                  <Link href="/portal/records" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>{t("nav.records")}</Link>
+                  <Link href="/patient/my-prescriptions" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>{t("nav.medications")}</Link>
+                  <Link href="/profile" className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setDrawerOpen(false)}>{t("nav.profile")}</Link>
                 </nav>
               )}
             </div>
@@ -107,18 +110,26 @@ export default function PatientAppShell({ title, subtitle, children, navSlot }) 
             <div className="font-bold text-sm truncate">{title || "PulseCare"}</div>
             {subtitle && <div className="text-[11px] text-slate-500 truncate">{subtitle}</div>}
           </div>
-          <Link
-            href="/profile"
-            aria-label="Patient profile and preferences"
-            className="mobile-touch-target inline-flex items-center justify-center rounded-lg p-2 text-slate-700 dark:text-slate-200"
-          >
-            <FaUserCog />
-          </Link>
+          <div className="flex items-center gap-1">
+            <LanguageSwitcher compact />
+            <Link
+              href="/profile"
+              aria-label="Patient profile and preferences"
+              className="mobile-touch-target inline-flex items-center justify-center rounded-lg p-2 text-slate-700 dark:text-slate-200"
+            >
+              <FaUserCog />
+            </Link>
+          </div>
         </header>
 
         {/* Desktop Header */}
-        <div className="hidden md:block">
-          <Topbar title={title} subtitle={subtitle} />
+        <div className="hidden md:flex md:items-center md:justify-between">
+          <div className="flex-1 min-w-0">
+            <Topbar title={title} subtitle={subtitle} />
+          </div>
+          <div className="pr-4">
+            <LanguageSwitcher />
+          </div>
         </div>
 
         <main id="patient-main-content" className="content-area">

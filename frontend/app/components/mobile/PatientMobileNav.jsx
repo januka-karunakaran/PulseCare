@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getRole } from "@/utils/auth";
+import { useLocale } from "@/i18n/LocaleContext";
 import { FaHeartbeat, FaCalendarAlt, FaFileMedical, FaPrescriptionBottleAlt, FaUserCog } from "react-icons/fa";
 
 const NAV_ITEMS = [
-  { href: "/patient/dashboard", label: "Home", icon: <FaHeartbeat /> },
-  { href: "/patient/my-appointments", label: "Visits", icon: <FaCalendarAlt /> },
-  { href: "/portal/records", label: "Records", icon: <FaFileMedical /> },
-  { href: "/patient/my-prescriptions", label: "Meds", icon: <FaPrescriptionBottleAlt /> },
-  { href: "/profile", label: "Profile", icon: <FaUserCog /> },
+  { href: "/patient/dashboard", key: "nav.home", icon: <FaHeartbeat /> },
+  { href: "/patient/my-appointments", key: "nav.appointments", icon: <FaCalendarAlt /> },
+  { href: "/portal/records", key: "nav.records", icon: <FaFileMedical /> },
+  { href: "/patient/my-prescriptions", key: "nav.medications", icon: <FaPrescriptionBottleAlt /> },
+  { href: "/profile", key: "nav.profile", icon: <FaUserCog /> },
 ];
 
 export default function PatientMobileNav() {
   const pathname = usePathname();
+  const { t } = useLocale();
   const role = getRole();
 
   if (role && role !== "PATIENT") {
@@ -41,7 +43,7 @@ export default function PatientMobileNav() {
                 }`}
               >
                 <span className="text-base mb-0.5" aria-hidden="true">{item.icon}</span>
-                <span className="truncate max-w-full px-1">{item.label}</span>
+                <span className="truncate max-w-full px-1">{t(item.key)}</span>
               </Link>
             </li>
           );
