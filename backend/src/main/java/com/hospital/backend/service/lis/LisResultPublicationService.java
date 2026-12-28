@@ -32,6 +32,7 @@ public class LisResultPublicationService {
 
     private final LabResultRepository resultRepository;
     private final LabResultVerificationRecordRepository verificationRepository;
+    private final LisQualityControlWorkflowService qcWorkflowService;
     private final AuthorizationService authz;
     private final ClinicalAuditService auditService;
 
@@ -45,6 +46,7 @@ public class LisResultPublicationService {
         if (result.getWorkflowStatus() != LabResultWorkflowStatus.VERIFIED) {
             throw new BadRequestException("Result must be VERIFIED before release; current status: " + result.getWorkflowStatus());
         }
+        qcWorkflowService.assertReleaseAllowedForTest(result.getTestCode());
         Instant now = Instant.now();
         result.setAuthorizedByUserId(actor.getId());
         result.setAuthorizedAt(now);
