@@ -5,8 +5,10 @@ import com.hospital.backend.dto.lis.LisRejectSpecimenRequest;
 import com.hospital.backend.enums.SpecimenStatus;
 import com.hospital.backend.model.LabSpecimen;
 import com.hospital.backend.model.lis.LabSpecimenEvent;
+import com.hospital.backend.model.lis.SpecimenRecollectionRequest;
 import com.hospital.backend.service.lis.LisAccessionService;
 import com.hospital.backend.service.lis.LisBarcodeService;
+import com.hospital.backend.service.lis.LisRecollectionService;
 import com.hospital.backend.service.lis.LisSpecimenCollectionService;
 import com.hospital.backend.service.lis.LisSpecimenLifecycleService;
 import com.hospital.backend.service.lis.LisSpecimenRejectionService;
@@ -31,6 +33,7 @@ public class LisSpecimenController {
     private final LisSpecimenLifecycleService lifecycleService;
     private final LisSpecimenTrackingService trackingService;
     private final LisSpecimenRejectionService rejectionService;
+    private final LisRecollectionService recollectionService;
 
     @PostMapping("/orders/{orderId}/collect")
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
@@ -109,5 +112,23 @@ public class LisSpecimenController {
             @Valid @RequestBody LisRejectSpecimenRequest request
     ) {
         return ResponseEntity.ok(rejectionService.rejectSpecimen(specimenId, request));
+    }
+
+    @PostMapping("/{specimenId}/recollection-request")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
+    public ResponseEntity<SpecimenRecollectionRequest> requestRecollection(
+            @PathVariable String specimenId,
+            @RequestParam(required = false) String notes
+    ) {
+        return new ResponseEntity<>(recollectionService.requestRecollection(specimenId, notes), HttpStatus.CREATED);
+    }
+
+    @PostMapping("/recollections/{requestId}/collect")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
+    public ResponseEntity<LabSpecimen> completeRecollection(
+            @PathVariable String requestId,
+            @Valid @RequestBody LisCollectSpecimenRequest request
+    ) {
+        return new ResponseEntity<>(recollectionService.completeRecollection(requestId, request), HttpStatus.CREATED);
     }
 }
