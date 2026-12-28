@@ -4,6 +4,7 @@ import com.hospital.backend.enums.OutboxChannel;
 import com.hospital.backend.model.lis.CriticalResultAlert;
 import com.hospital.backend.service.lis.LisCriticalCommunicationService;
 import com.hospital.backend.service.lis.LisCriticalIdentificationService;
+import com.hospital.backend.service.lis.LisCriticalResolutionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -19,6 +20,7 @@ public class LisCriticalAlertController {
 
     private final LisCriticalIdentificationService identificationService;
     private final LisCriticalCommunicationService communicationService;
+    private final LisCriticalResolutionService resolutionService;
 
     @PostMapping("/evaluate/{resultId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'LAB_TECH', 'DOCTOR')")
@@ -57,5 +59,30 @@ public class LisCriticalAlertController {
             @RequestParam(required = false) String notes
     ) {
         return ResponseEntity.ok(communicationService.recordDeliveryOutcome(alertId, outboxId, delivered, notes));
+    }
+
+    @PostMapping("/{alertId}/acknowledge")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
+    public ResponseEntity<CriticalResultAlert> acknowledge(
+            @PathVariable String alertId,
+            @RequestParam(required = false) String notes
+    ) {
+        return ResponseEntity.ok(resolutionService.acknowledgeAlert(alertId, notes));
+    }
+
+    @PostMapping("/{alertId}/escalate")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LAB_TECH', 'DOCTOR')")
+    public ResponseEntity<CriticalResultAlert> escalate(
+            @PathVariable String alertId,
+            @RequestParam String escalateToUserId,
+            @RequestParam(required = false) String reason
+    ) {
+        return ResponseEntity.ok(resolutionService.escalateAlert(alertId, escalateToUserId, reason));
+    }
+
+    @PostMapping("/{alertId}/resolve")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
+    public ResponseEntity<CriticalResultAlert> resolve(@PathVariable String alertId) {
+        return ResponseEntity.ok(resolutionService.resolveAlert(alertId));
     }
 }
