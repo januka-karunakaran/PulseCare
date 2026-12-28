@@ -52,6 +52,9 @@ export default function PatientAppShell({ title, subtitle, children, navSlot }) 
           role="dialog"
           aria-modal="true"
           aria-label="Patient navigation menu"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setDrawerOpen(false);
+          }}
         >
           <div
             className="fixed inset-0 bg-slate-900/50"

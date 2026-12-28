@@ -484,3 +484,18 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== FEATURE 20: WCAG 2.2 AA ACCESSIBILITY FOCUS & ERROR STATES ===== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+[aria-invalid="true"] {
+  border-color: #dc2626 !important;
+}
