@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import ProtectedRoute from "@/app/components/ProtectedRoute";
 import SilentLogin from "@/app/components/SilentLogin";
 import PatientAppShell from "@/app/components/mobile/PatientAppShell";
+import PushOptInCard from "@/app/components/mobile/PushOptInCard";
 import { MobileContainer, MobileSkeleton } from "@/app/components/mobile/MobilePrimitives";
 import { getReminders, addReminder, toggleReminder, deleteReminder } from "@/services/reminderService";
 import { getUser } from "@/utils/auth";
@@ -112,6 +113,8 @@ export default function RemindersPage() {
               External SMS/Email Delivery: <strong className="font-mono">NOT_CONFIGURED</strong> — In-app reminders are active; external dispatch fails closed until provider credentials are configured.
             </span>
           </div>
+
+          <PushOptInCard />
 
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             {/* Form */}
