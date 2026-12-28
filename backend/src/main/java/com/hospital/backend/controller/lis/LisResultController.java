@@ -5,6 +5,7 @@ import com.hospital.backend.model.LabResult;
 import com.hospital.backend.service.lis.LisAbnormalFlaggingService;
 import com.hospital.backend.service.lis.LisResultEntryService;
 import com.hospital.backend.service.lis.LisResultEvaluationService;
+import com.hospital.backend.service.lis.LisResultVerificationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,7 @@ public class LisResultController {
     private final LisResultEntryService entryService;
     private final LisResultEvaluationService evaluationService;
     private final LisAbnormalFlaggingService flaggingService;
+    private final LisResultVerificationService verificationService;
 
     @PostMapping("/orders/{orderId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'LAB_TECH', 'DOCTOR')")
@@ -40,5 +42,14 @@ public class LisResultController {
     @PreAuthorize("hasAnyRole('ADMIN', 'LAB_TECH', 'DOCTOR')")
     public ResponseEntity<LabResult> evaluateFlags(@PathVariable String resultId) {
         return ResponseEntity.ok(flaggingService.evaluateFlags(resultId));
+    }
+
+    @PostMapping("/{resultId}/verify")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
+    public ResponseEntity<LabResult> verifyResult(
+            @PathVariable String resultId,
+            @RequestParam(required = false) String notes
+    ) {
+        return ResponseEntity.ok(verificationService.verifyResult(resultId, notes));
     }
 }
