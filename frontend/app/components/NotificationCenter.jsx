@@ -63,11 +63,14 @@ export default function NotificationCenter() {
       <NotificationListener onNotificationReceived={handleNewNotification} />
 
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="topbar-icon-btn"
+        className="topbar-icon-btn mobile-touch-target"
         aria-label="Notifications"
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
       >
-        <FaBell style={{ fontSize: 14 }} />
+        <FaBell style={{ fontSize: 14 }} aria-hidden="true" />
         {unreadCount > 0 && (
           <span className="notif-badge">{unreadCount > 9 ? "9+" : unreadCount}</span>
         )}
@@ -81,15 +84,25 @@ export default function NotificationCenter() {
             onClick={() => setIsOpen(false)}
           />
           {/* Dropdown */}
-          <div style={{
-            position: "absolute", right: 0, top: "calc(100% + 10px)",
-            width: 320, zIndex: 50,
-            background: "var(--surface)",
-            border: "1px solid var(--border-strong)",
-            borderRadius: 14,
-            boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
-            overflow: "hidden",
-          }}>
+          <div
+            role="dialog"
+            aria-label="Notifications panel"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setIsOpen(false);
+            }}
+            style={{
+              position: "absolute",
+              right: 0,
+              top: "calc(100% + 10px)",
+              width: "min(340px, calc(100vw - 24px))",
+              zIndex: 50,
+              background: "var(--surface)",
+              border: "1px solid var(--border-strong)",
+              borderRadius: 14,
+              boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
+              overflow: "hidden",
+            }}
+          >
             {/* Header */}
             <div style={{ padding: "14px 16px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span style={{ fontWeight: 700, color: "var(--text-primary)", fontSize: 14 }}>
@@ -99,10 +112,12 @@ export default function NotificationCenter() {
                 )}
               </span>
               <button
+                type="button"
                 onClick={markAllAsRead}
+                className="mobile-touch-target"
                 style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "var(--blue)", background: "none", border: "none", cursor: "pointer", fontWeight: 600 }}
               >
-                <FaCheckDouble style={{ fontSize: 10 }} /> All read
+                <FaCheckDouble style={{ fontSize: 10 }} aria-hidden="true" /> All read
               </button>
             </div>
 
