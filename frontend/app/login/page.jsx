@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { loginUser } from "@/services/authService";
 import { saveSession } from "@/utils/auth";
 import {
@@ -20,7 +20,16 @@ export default function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [sessionNotice, setSessionNotice] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("expired") === "1" || params.get("reason") === "session_expired") {
+      setSessionNotice("Your previous session has expired. Please sign in again to continue.");
+    }
+  }, []);
 
   const handleChange = (e) =>
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -210,18 +219,44 @@ export default function LoginPage() {
           font-weight: 600;
         }
 
-        /* Right panel (Fitted to 100vh with Zero Scroll) */
+        /* Right panel (Fitted to 100vh on desktop, scrollable on mobile) */
         .auth-right {
           flex: 1;
-          height: 100vh;
-          max-height: 100vh;
+          min-height: 100dvh;
           display: flex;
           flex-direction: column;
           justify-content: center;
           align-items: center;
           padding: 24px 36px;
           background: #FFFFFF;
-          overflow: hidden;
+          overflow-y: auto;
+        }
+        @media (max-width: 979px) {
+          html, body {
+            height: auto;
+            overflow: auto;
+          }
+          .auth-root {
+            height: auto;
+            min-height: 100dvh;
+            max-height: none;
+            overflow: visible;
+          }
+          .auth-right {
+            padding: 16px;
+            justify-content: flex-start;
+          }
+          .auth-card {
+            padding: 24px 20px;
+            border-radius: 20px;
+          }
+          .auth-input {
+            font-size: 16px;
+            min-height: 44px;
+          }
+          .auth-btn, .auth-eye-btn, .auth-back-link {
+            min-height: 44px;
+          }
         }
 
         .auth-card {
@@ -496,9 +531,27 @@ export default function LoginPage() {
           <h2 className="auth-card-title">Welcome Back</h2>
           <p className="auth-card-sub">Sign in to your clinical account to continue</p>
 
+          {sessionNotice && (
+            <div
+              role="status"
+              aria-live="polite"
+              style={{
+                background: "#EFF6FF",
+                border: "1px solid #BFDBFE",
+                color: "#1E40AF",
+                padding: "10px 14px",
+                borderRadius: "10px",
+                fontSize: "12.5px",
+                marginBottom: "14px",
+              }}
+            >
+              {sessionNotice}
+            </div>
+          )}
+
           {error && (
-            <div className="auth-error">
-              <FaTriangleExclamation style={{ fontSize: "14px", flexShrink: 0, marginTop: "1px" }} />
+            <div className="auth-error" role="alert" aria-live="assertive">
+              <FaTriangleExclamation style={{ fontSize: "14px", flexShrink: 0, marginTop: "1px" }} aria-hidden="true" />
               <div>{error}</div>
             </div>
           )}
