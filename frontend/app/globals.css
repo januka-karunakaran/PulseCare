@@ -454,3 +454,33 @@ body {
   background: var(--primary-light); color: var(--primary);
   border: 1px solid rgba(0, 86, 210, 0.15);
 }
+
+/* ===== FEATURE 20: MOBILE-FIRST PATIENT EXPERIENCE TOKENS ===== */
+.mobile-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.mobile-safe-bottom {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .mobile-safe-bottom {
+    padding-bottom: 24px;
+  }
+}
+
+.patient-mobile-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
