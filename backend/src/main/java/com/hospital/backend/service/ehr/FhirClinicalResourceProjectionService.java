@@ -8,8 +8,14 @@ import java.util.Map;
 @Service
 public class FhirClinicalResourceProjectionService {
 
+    private static final List<String> SUPPORTED_TYPES = List.of(
+            "Condition", "AllergyIntolerance", "Observation", "DiagnosticReport",
+            "Procedure", "CarePlan", "Medication", "MedicationRequest",
+            "ServiceRequest", "Specimen", "Practitioner", "Organization", "Bundle"
+    );
+
     public Map<String, Object> projectResource(String resourceType, String id, String patientId) {
-        if (!List.of("Condition", "AllergyIntolerance", "Observation", "DiagnosticReport", "Procedure", "CarePlan").contains(resourceType)) {
+        if (!SUPPORTED_TYPES.contains(resourceType)) {
             return Map.of(
                 "resourceType", "OperationOutcome",
                 "issue", List.of(Map.of("severity", "error", "code", "not-supported", "diagnostics", "Unsupported FHIR resource: " + resourceType))

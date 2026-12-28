@@ -20,7 +20,13 @@ public class FhirR4CapabilityController {
             "resourceType", "CapabilityStatement",
             "fhirVersion", "4.0.1",
             "externalExchange", "NOT_CONFIGURED",
-            "supportedResources", List.of("Patient", "Encounter", "Condition", "AllergyIntolerance", "DocumentReference", "Composition", "Provenance", "AuditEvent")
+            "supportedResources", List.of(
+                "Patient", "Practitioner", "Organization", "Encounter",
+                "Observation", "Condition", "AllergyIntolerance",
+                "Medication", "MedicationRequest", "ServiceRequest",
+                "Specimen", "DiagnosticReport", "Procedure",
+                "DocumentReference", "Composition", "Consent", "Provenance", "AuditEvent", "Bundle"
+            )
         ));
     }
 }
