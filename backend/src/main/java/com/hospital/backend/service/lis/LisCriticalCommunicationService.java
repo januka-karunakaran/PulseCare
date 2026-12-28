@@ -48,7 +48,10 @@ public class LisCriticalCommunicationService {
                 .createdAt(now)
                 .updatedAt(now)
                 .deduplicationKey("lis-crit:" + alert.getId() + ":" + recipient.getId() + ":" + now.toEpochMilli())
-                .payload(Map.of(
+                .title("Critical Lab Result: " + alert.getTestCode())
+                .message("Critical value " + (alert.getMeasuredValue() != null ? alert.getMeasuredValue() : "") + " requires review")
+                .actionUrl("/lab/critical-results")
+                .metadata(Map.of(
                         "alertId", alert.getId(),
                         "testCode", alert.getTestCode(),
                         "measuredValue", alert.getMeasuredValue() != null ? alert.getMeasuredValue() : "",
