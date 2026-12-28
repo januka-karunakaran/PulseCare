@@ -1,0 +1,115 @@
+{
+  "common": {
+    "appName": "PulseCare",
+    "loading": "පූරණය වෙමින්...",
+    "refresh": "නැවුම් කරන්න",
+    "save": "සුරකින්න",
+    "cancel": "අවලංගු කරන්න",
+    "close": "වසන්න",
+    "retry": "නැවත උත්සාහ කරන්න",
+    "back": "ආපසු",
+    "viewAll": "සියල්ල බලන්න",
+    "viewDetails": "විස්තර බලන්න",
+    "search": "සොයන්න",
+    "status": "තත්ත්වය",
+    "date": "දිනය",
+    "time": "වේලාව",
+    "skipToContent": "ප්‍රධාන අන්තර්ගතයට යන්න",
+    "openMenu": "සංචාලන මෙනුව විවෘත කරන්න",
+    "closeMenu": "සංචාලන මෙනුව වසන්න"
+  },
+  "nav": {
+    "home": "මුල් පිටුව",
+    "appointments": "හමුවීම්",
+    "records": "වාර්තා",
+    "medications": "ඖෂධ",
+    "reminders": "සිහිකැඳවීම්",
+    "profile": "පැතිකඩ",
+    "messages": "පණිවිඩ",
+    "telemedicine": "ටෙලිවෛද්‍ය",
+    "billing": "බිල්පත්",
+    "signOut": "පිටවන්න",
+    "primaryLabel": "රෝගී ජංගම සංචාලනය"
+  },
+  "auth": {
+    "welcomeBack": "නැවතත් සාදරයෙන් පිළිගනිමු",
+    "signInSubtitle": "ඉදිරියට යාමට ඔබගේ සායනික ගිණුමට පිවිසෙන්න",
+    "emailAddress": "විද්‍යුත් තැපැල් ලිපිනය",
+    "password": "මුරපදය",
+    "signIn": "ද්වාරයට පිවිසෙන්න",
+    "signingIn": "පිවිසෙමින්...",
+    "forgotPassword": "මුරපදය අමතකද?",
+    "createAccount": "නව ගිණුමක් සාදන්න",
+    "sessionExpired": "ඔබගේ පෙර සැසිය කල් ඉකුත් වී ඇත. ඉදිරියට යාමට නැවත පිවිසෙන්න.",
+    "registerButton": "ලියාපදිංචිය සම්පූර්ණ කරන්න",
+    "sendVerificationCode": "සත්‍යාපන කේතය යවන්න"
+  },
+  "dashboard": {
+    "welcomePatient": "නැවතත් සාදරයෙන් පිළිගනිමු, {{name}}",
+    "subtitle": "ඔබගේ සෞඛ්‍ය ගමන, බෙහෙත් වට්ටෝරු සහ හමුවීම් නිරීක්ෂණය කරන්න",
+    "bookAppointment": "හමුවීමක් වෙන්කරන්න",
+    "nextAppointment": "ඊළඟ හමුවීම",
+    "noUpcoming": "ඉදිරි හමුවීම් නොමැත",
+    "recentPrescriptions": "මෑත බෙහෙත් වට්ටෝරු",
+    "visitTrends": "පැමිණීමේ ප්‍රවණතා",
+    "visitStatus": "පැමිණීමේ තත්ත්වය"
+  },
+  "appointments": {
+    "title": "මගේ හමුවීම්",
+    "subtitle": "ඔබගේ නියමිත උපදේශන නිරීක්ෂණය කර කළමනාකරණය කරන්න",
+    "bookNew": "නව හමුවීමක්",
+    "queueToken": "පෝලිම් අංකය",
+    "notAssigned": "ලබා දී නැත",
+    "noAppointments": "හමුවීම් හමු නොවීය",
+    "showingCount": "හමුවීම් {{total}} න් {{shown}} ක් පෙන්වයි"
+  },
+  "records": {
+    "title": "නිකුත් කළ වාර්තා, ප්‍රතිඵල සහ බිල්පත්",
+    "subtitle": "වෛද්‍යවරයා විසින් අත්සන් කර නිල වශයෙන් නිකුත් කළ වාර්තා සහ LKR බිල්පත් සාරාංශ පමණක් පෙන්වනු ලැබේ.",
+    "radiologyMode": "විකිරණවේද රූප ආකාරය",
+    "paymentGateway": "මාර්ගගත ගෙවීම් ද්වාරය",
+    "all": "සියලු වාර්තා",
+    "clinical": "සායනික සටහන්",
+    "lab": "රසායනාගාර ප්‍රතිඵල",
+    "radiology": "විකිරණවේදය",
+    "billing": "බිල්පත් (LKR)"
+  },
+  "medications": {
+    "title": "මගේ බෙහෙත් වට්ටෝරු",
+    "subtitle": "ඔබගේ විද්‍යුත් බෙහෙත් වට්ටෝරු සහ මාත්‍රා විස්තර වෙත පිවිසෙන්න",
+    "all": "සියල්ල",
+    "current": "වත්මන් (පසුගිය දින 30)",
+    "historical": "පැරණි",
+    "currentBadge": "වත්මන් Rx",
+    "historicalBadge": "පැරණි Rx",
+    "print": "මුද්‍රණය කරන්න",
+    "downloadPdf": "PDF බාගන්න"
+  },
+  "profile": {
+    "title": "ගිණුම් සැකසුම්",
+    "subtitle": "ඔබගේ පුද්ගලික විස්තර සහ මනාප සැකසුම් කළමනාකරණය කරන්න",
+    "preferredLanguage": "කැමති භාෂාව",
+    "enableReminders": "යෙදුම තුළ හමුවීම් සහ ඖෂධ සිහිකැඳවීම් සක්‍රීය කරන්න",
+    "reducedMotion": "ජංගම සජීවිකරණවල චලනය අඩු කරන්න",
+    "saveProfile": "පැතිකඩ සුරකින්න",
+    "savingChanges": "වෙනස්කම් සුරකිමින්..."
+  },
+  "offline": {
+    "offlineBanner": "ඔබ දැනට නොබැඳිව සිටී. සජීවී සායනික වාර්තා සහ වෙන්කිරීම් සඳහා අන්තර්ජාල සම්බන්ධතාවය අවශ්‍ය වේ.",
+    "onlineRestored": "සම්බන්ධතාවය යථා තත්ත්වයට පත් විය.",
+    "offlineTitle": "ඔබ නොබැඳිව සිටී",
+    "offlineDescription": "ඔබගේ පෞද්ගලිකත්වය සඳහා PulseCare සංවේදී සායනික වාර්තා නොබැඳිව ගබඩා නොකරයි. සජීවී විස්තර බැලීමට නැවත සම්බන්ධ වන්න."
+  },
+  "notifications": {
+    "title": "දැනුම්දීම් සහ සිහිකැඳවීම්",
+    "smsEmailStatus": "බාහිර SMS/විද්‍යුත් තැපැල් සේවාව",
+    "pushStatus": "බ්‍රව්සර් තල්ලු සේවාව",
+    "notConfigured": "NOT_CONFIGURED",
+    "enableBrowserAlerts": "බ්‍රව්සර් ඇඟවීම් සක්‍රීය කරන්න",
+    "permissionDenied": "ඔබගේ බ්‍රව්සර් සැකසුම් තුළ දැනුම්දීම් අවහිර කර ඇත."
+  },
+  "validation": {
+    "summaryTitle": "ඉදිරිපත් කිරීමට පෙර පහත කරුණු සමාලෝචනය කරන්න:",
+    "unsavedWarning": "සුරැකි නොමැති වෙනස්කම් ඇත. ඔබට පිටවීමට අවශ්‍ය බව විශ්වාසද?"
+  }
+}
