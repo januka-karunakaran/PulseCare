@@ -226,8 +226,7 @@ export default function RegisterPage() {
 
         .auth-right {
           flex: 1;
-          height: 100vh;
-          max-height: 100vh;
+          min-height: 100dvh;
           display: flex;
           flex-direction: column;
           justify-content: center;
@@ -235,6 +234,33 @@ export default function RegisterPage() {
           padding: 20px 36px;
           background: #FFFFFF;
           overflow-y: auto;
+        }
+        @media (max-width: 979px) {
+          html, body {
+            height: auto;
+            overflow: auto;
+          }
+          .auth-root {
+            height: auto;
+            min-height: 100dvh;
+            max-height: none;
+            overflow: visible;
+          }
+          .auth-right {
+            padding: 16px;
+            justify-content: flex-start;
+          }
+          .auth-card {
+            padding: 22px 18px;
+            border-radius: 20px;
+          }
+          .auth-input {
+            font-size: 16px;
+            min-height: 44px;
+          }
+          .auth-btn, .auth-eye-btn {
+            min-height: 44px;
+          }
         }
         .auth-card {
           width: 100%;
@@ -436,8 +462,8 @@ export default function RegisterPage() {
           <h2 style={{ fontSize: 26, fontWeight: 900, color: "#0F172A", marginBottom: 4 }}>Create an Account</h2>
           <p style={{ fontSize: 14, color: "#64748B", marginBottom: 20 }}>Join PulseCare Clinic patient &amp; clinical care network</p>
 
-          {message && <div className="auth-message">{message}</div>}
-          {error && <div className="auth-error">{error}</div>}
+          {message && <div className="auth-message" role="status" aria-live="polite">{message}</div>}
+          {error && <div className="auth-error" role="alert" aria-live="assertive">{error}</div>}
 
           {/* Public registration is strictly for patient accounts */}
           <div style={{ marginBottom: 16, padding: "8px 12px", background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: 8, fontSize: 13, color: "#166534", display: "flex", alignItems: "center", gap: 8 }}>
@@ -447,32 +473,36 @@ export default function RegisterPage() {
 
           <form onSubmit={handleRegister}>
             <div className="auth-field">
-              <label className="auth-label">Full Name</label>
+              <label className="auth-label" htmlFor="reg-fullName">Full Name</label>
               <div className="auth-input-wrap">
-                <FaUser className="auth-input-icon" />
+                <FaUser className="auth-input-icon" aria-hidden="true" />
                 <input
+                  id="reg-fullName"
                   type="text"
                   name="fullName"
                   value={form.fullName}
                   onChange={handleChange}
                   placeholder="e.g. John Doe"
                   className="auth-input"
+                  autoComplete="name"
                   required
                 />
               </div>
             </div>
 
             <div className="auth-field">
-              <label className="auth-label">Email Address</label>
+              <label className="auth-label" htmlFor="reg-email">Email Address</label>
               <div className="auth-input-wrap">
-                <FaEnvelope className="auth-input-icon" />
+                <FaEnvelope className="auth-input-icon" aria-hidden="true" />
                 <input
+                  id="reg-email"
                   type="email"
                   name="email"
                   value={form.email}
                   onChange={handleChange}
                   placeholder="john@example.com"
                   className="auth-input"
+                  autoComplete="email"
                   required
                   disabled={otpSent}
                 />
@@ -480,10 +510,11 @@ export default function RegisterPage() {
             </div>
 
             <div className="auth-field">
-              <label className="auth-label">Password</label>
+              <label className="auth-label" htmlFor="reg-password">Password</label>
               <div className="auth-input-wrap">
-                <FaLock className="auth-input-icon" />
+                <FaLock className="auth-input-icon" aria-hidden="true" />
                 <input
+                  id="reg-password"
                   type={showPassword ? "text" : "password"}
                   name="password"
                   value={form.password}
@@ -491,13 +522,14 @@ export default function RegisterPage() {
                   placeholder="Create a strong password"
                   className="auth-input"
                   style={{ paddingRight: 44 }}
+                  autoComplete="new-password"
                   required
                 />
                 <button
                   type="button"
                   className="auth-eye-btn"
                   onClick={() => setShowPassword(!showPassword)}
-                  tabIndex={-1}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <FaEyeSlash /> : <FaEye />}
                 </button>
@@ -506,16 +538,19 @@ export default function RegisterPage() {
 
             {otpSent && (
               <div className="auth-field">
-                <label className="auth-label">6-Digit Verification Code</label>
+                <label className="auth-label" htmlFor="reg-otp">6-Digit Verification Code</label>
                 <div className="auth-input-wrap">
-                  <FaShieldHalved className="auth-input-icon" style={{ color: "#0056D2" }} />
+                  <FaShieldHalved className="auth-input-icon" style={{ color: "#0056D2" }} aria-hidden="true" />
                   <input
+                    id="reg-otp"
                     type="text"
                     name="otp"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value)}
                     placeholder="Enter code sent to email"
                     className="auth-input"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
                     maxLength={6}
                     required
                   />
