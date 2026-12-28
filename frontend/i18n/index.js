@@ -1,3 +1,5 @@
+import enMessages from "./en.json";
+
 export const SUPPORTED_LOCALES = ["en", "ta", "si"];
 export const DEFAULT_LOCALE = "en";
 export const LOCALE_STORAGE_KEY = "pulsecare.locale";
@@ -9,7 +11,7 @@ export const LOCALE_META = {
 };
 
 const dictionaries = {
-  en: {},
+  en: enMessages,
   ta: {},
   si: {},
 };

@@ -1,0 +1,115 @@
+{
+  "common": {
+    "appName": "PulseCare",
+    "loading": "Loading...",
+    "refresh": "Refresh",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Retry",
+    "back": "Back",
+    "viewAll": "View All",
+    "viewDetails": "View Details",
+    "search": "Search",
+    "status": "Status",
+    "date": "Date",
+    "time": "Time",
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "nav": {
+    "home": "Home",
+    "appointments": "Appointments",
+    "records": "Records",
+    "medications": "Medications",
+    "reminders": "Reminders",
+    "profile": "Profile",
+    "messages": "Messages",
+    "telemedicine": "Telemedicine",
+    "billing": "Billing",
+    "signOut": "Sign Out",
+    "primaryLabel": "Patient mobile navigation"
+  },
+  "auth": {
+    "welcomeBack": "Welcome Back",
+    "signInSubtitle": "Sign in to your clinical account to continue",
+    "emailAddress": "Email Address",
+    "password": "Password",
+    "signIn": "Sign In to Portal",
+    "signingIn": "Signing in...",
+    "forgotPassword": "Forgot password?",
+    "createAccount": "Create an Account",
+    "sessionExpired": "Your previous session has expired. Please sign in again to continue.",
+    "registerButton": "Complete Registration",
+    "sendVerificationCode": "Send Verification Code"
+  },
+  "dashboard": {
+    "welcomePatient": "Welcome back, {{name}}",
+    "subtitle": "Track your health journey, prescriptions, and consult bookings",
+    "bookAppointment": "Book Appointment",
+    "nextAppointment": "Next Appointment",
+    "noUpcoming": "No upcoming appointments",
+    "recentPrescriptions": "Recent Prescriptions",
+    "visitTrends": "Visit Trends",
+    "visitStatus": "Visit Status"
+  },
+  "appointments": {
+    "title": "My Appointments",
+    "subtitle": "Track and manage your scheduled consultations",
+    "bookNew": "Book New",
+    "queueToken": "Queue token",
+    "notAssigned": "Not assigned",
+    "noAppointments": "No appointments found",
+    "showingCount": "Showing {{shown}} of {{total}} appointments"
+  },
+  "records": {
+    "title": "Released Records, Results & Billing",
+    "subtitle": "Only clinician-signed, formally released records and authoritative LKR invoice summaries are shown.",
+    "radiologyMode": "Radiology Imaging Mode",
+    "paymentGateway": "Online Payment Gateway",
+    "all": "All Records",
+    "clinical": "Clinical Notes",
+    "lab": "Lab Results",
+    "radiology": "Radiology",
+    "billing": "Billing (LKR)"
+  },
+  "medications": {
+    "title": "My Prescriptions",
+    "subtitle": "Access your electronic prescriptions, pharmacy orders, and dosage logs",
+    "all": "All",
+    "current": "Current (Last 30 Days)",
+    "historical": "Historical",
+    "currentBadge": "Current Rx",
+    "historicalBadge": "Historical Rx",
+    "print": "Print",
+    "downloadPdf": "Download PDF"
+  },
+  "profile": {
+    "title": "Account Settings",
+    "subtitle": "Manage your personal profile details and preference settings",
+    "preferredLanguage": "Preferred Language",
+    "enableReminders": "Enable in-app appointment & medication reminders",
+    "reducedMotion": "Prefer reduced motion in mobile animations",
+    "saveProfile": "Save Profile",
+    "savingChanges": "Saving Changes..."
+  },
+  "offline": {
+    "offlineBanner": "You are currently offline. Live clinical records and bookings require an active connection.",
+    "onlineRestored": "Connection restored.",
+    "offlineTitle": "You are offline",
+    "offlineDescription": "PulseCare does not store sensitive clinical records offline for your privacy. Reconnect to view live appointments, lab results, and prescriptions."
+  },
+  "notifications": {
+    "title": "Notifications & Reminders",
+    "smsEmailStatus": "External SMS/Email Delivery",
+    "pushStatus": "Browser Push Service",
+    "notConfigured": "NOT_CONFIGURED",
+    "enableBrowserAlerts": "Enable Browser Alerts",
+    "permissionDenied": "Browser notifications are blocked in your browser settings."
+  },
+  "validation": {
+    "summaryTitle": "Please review the following before submitting:",
+    "unsavedWarning": "You have unsaved changes. Are you sure you want to leave?"
+  }
+}
