@@ -1,4 +1,5 @@
 import enMessages from "./en.json";
+import taMessages from "./ta.json";
 
 export const SUPPORTED_LOCALES = ["en", "ta", "si"];
 export const DEFAULT_LOCALE = "en";
@@ -12,7 +13,7 @@ export const LOCALE_META = {
 
 const dictionaries = {
   en: enMessages,
-  ta: {},
+  ta: taMessages,
   si: {},
 };
 
