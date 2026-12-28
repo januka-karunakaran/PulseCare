@@ -4,10 +4,8 @@
 - **Target Base Branch**: `main`
 - **Starting `origin/main` SHA**: `8951d8d3998d6ea88c5b8896fe6ef598ee2e0ac8`
 - **Feature 17 Prerequisite**: PRs `#601`–`#635` verified `35/35 MERGED` in `origin/main`.
-- **Planned Increments**: 40 sequential PRs (`#636`–`#675`, verified available)
+- **Total PRs Created**: 40 (`#636`–`#675`), all targeting `main`, none auto-merged.
 
-## Increment Log
+## Sequential Merge Order
 
-| # | Branch | PR | Scope | Status |
-|---|---|---|---|---|
-| 01 | `feature/18-01-lis-architecture` | Pending | LIS Architecture Assessment & ADR | In Progress |
+Merge PRs strictly in numerical order `#636` -> `#637` -> ... -> `#675` using merge commits to preserve stacked branch ancestry.
