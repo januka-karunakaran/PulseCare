@@ -1,6 +1,6 @@
-import enMessages from "./en.json";
-import taMessages from "./ta.json";
-import siMessages from "./si.json";
+import enMessages from "./en.json" with { type: "json" };
+import taMessages from "./ta.json" with { type: "json" };
+import siMessages from "./si.json" with { type: "json" };
 
 export const SUPPORTED_LOCALES = ["en", "ta", "si"];
 export const DEFAULT_LOCALE = "en";

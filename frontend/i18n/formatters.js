@@ -1,4 +1,4 @@
-import { LOCALE_META, normalizeLocale } from "./index";
+import { LOCALE_META, normalizeLocale } from "./index.js";
 
 function resolveIntlLocale(locale) {
   const code = normalizeLocale(locale);
