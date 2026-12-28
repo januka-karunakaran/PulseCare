@@ -19,6 +19,7 @@ export default function PatientMyPrescriptionsPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [scopeFilter, setScopeFilter] = useState("ALL");
+  const [referenceTime] = useState(() => Date.now());
 
   const user = typeof window !== "undefined" ? getUser() : null;
 
@@ -105,7 +106,7 @@ export default function PatientMyPrescriptionsPage() {
   const isCurrentPrescription = (item) => {
     if (item.status && String(item.status).toUpperCase() === "COMPLETED") return false;
     if (!item.createdAt) return true;
-    const ageMs = Date.now() - new Date(item.createdAt).getTime();
+    const ageMs = referenceTime - new Date(item.createdAt).getTime();
     return ageMs <= 30 * 24 * 60 * 60 * 1000;
   };
 
@@ -115,7 +116,8 @@ export default function PatientMyPrescriptionsPage() {
       if (scopeFilter === "HISTORICAL") return !isCurrentPrescription(item);
       return true;
     });
-  }, [prescriptions, scopeFilter]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prescriptions, scopeFilter, referenceTime]);
 
   if (loading) {
     return (
