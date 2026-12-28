@@ -2,9 +2,11 @@ package com.hospital.backend.controller.interop;
 
 import com.hospital.backend.model.interop.MpiMatchCandidate;
 import com.hospital.backend.model.interop.PatientExternalIdentifier;
+import com.hospital.backend.model.interop.PatientIdentityMergeRequest;
 import com.hospital.backend.service.interop.MpiDuplicateInvestigationService;
 import com.hospital.backend.service.interop.MpiIdentityMatchingService;
 import com.hospital.backend.service.interop.MpiMatchReviewService;
+import com.hospital.backend.service.interop.MpiMergeGovernanceService;
 import com.hospital.backend.service.interop.PatientIdentifierService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,6 +25,7 @@ public class MpiController {
     private final MpiIdentityMatchingService matchingService;
     private final MpiMatchReviewService reviewService;
     private final MpiDuplicateInvestigationService duplicateService;
+    private final MpiMergeGovernanceService mergeGovernanceService;
 
     @PostMapping("/identifiers")
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
@@ -78,5 +81,27 @@ public class MpiController {
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
     public ResponseEntity<List<MpiMatchCandidate>> scanDuplicates() {
         return ResponseEntity.ok(duplicateService.scanPotentialDuplicates());
+    }
+
+    @PostMapping("/merge-requests")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
+    public ResponseEntity<PatientIdentityMergeRequest> requestMerge(
+            @RequestParam String survivingPatientId,
+            @RequestParam String sourcePatientId,
+            @RequestParam String reason
+    ) {
+        return new ResponseEntity<>(mergeGovernanceService.requestMerge(survivingPatientId, sourcePatientId, reason), HttpStatus.CREATED);
+    }
+
+    @PostMapping("/merge-requests/{mergeRequestId}/approve")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<PatientIdentityMergeRequest> approveMerge(@PathVariable String mergeRequestId) {
+        return ResponseEntity.ok(mergeGovernanceService.approveMerge(mergeRequestId));
+    }
+
+    @GetMapping("/merge-requests/pending")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
+    public ResponseEntity<List<PatientIdentityMergeRequest>> pendingMerges() {
+        return ResponseEntity.ok(mergeGovernanceService.getPendingMergeRequests());
     }
 }
