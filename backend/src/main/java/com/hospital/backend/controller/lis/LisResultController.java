@@ -2,6 +2,7 @@ package com.hospital.backend.controller.lis;
 
 import com.hospital.backend.dto.lis.LisEnterResultRequest;
 import com.hospital.backend.model.LabResult;
+import com.hospital.backend.service.lis.LisAbnormalFlaggingService;
 import com.hospital.backend.service.lis.LisResultEntryService;
 import com.hospital.backend.service.lis.LisResultEvaluationService;
 import jakarta.validation.Valid;
@@ -18,6 +19,7 @@ public class LisResultController {
 
     private final LisResultEntryService entryService;
     private final LisResultEvaluationService evaluationService;
+    private final LisAbnormalFlaggingService flaggingService;
 
     @PostMapping("/orders/{orderId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'LAB_TECH', 'DOCTOR')")
@@ -32,5 +34,11 @@ public class LisResultController {
     @PreAuthorize("hasAnyRole('ADMIN', 'LAB_TECH', 'DOCTOR')")
     public ResponseEntity<LabResult> evaluateRange(@PathVariable String resultId) {
         return ResponseEntity.ok(evaluationService.applyReferenceRange(resultId));
+    }
+
+    @PostMapping("/{resultId}/evaluate-flags")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LAB_TECH', 'DOCTOR')")
+    public ResponseEntity<LabResult> evaluateFlags(@PathVariable String resultId) {
+        return ResponseEntity.ok(flaggingService.evaluateFlags(resultId));
     }
 }
