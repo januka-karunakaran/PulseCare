@@ -45,10 +45,18 @@ public class LabResult {
     private String labOrderId;
     private String specimenId;
     private String encounterId;
+    private String processingRecordId;
+    private String testDefinitionId;
+    private Long testDefinitionVersion;
     private String testCode;
+    private String method;
     private String resultType; // NUMERIC or TEXT
     private Double numericValue;
     private String textValue;
+    private String appliedReferenceRangeId;
+    private Integer appliedReferenceRangeVersion;
+    private String referenceRangeStatus; // APPLIED or UNAVAILABLE
+    private String abnormalFlag; // NONE, LOW, HIGH, ABNORMAL, CRITICAL_LOW, CRITICAL_HIGH, UNASSESSED
     private LabResultInterpretation interpretation; // NORMAL, ABNORMAL, CRITICAL, INDETERMINATE, NOT_ASSESSED
     private LabResultWorkflowStatus workflowStatus; // DRAFT, ENTERED, VERIFIED, RELEASED, CORRECTED
 
@@ -59,8 +67,13 @@ public class LabResult {
     private String verifiedByUserId;
     private Instant verifiedAt;
 
+    private String authorizedByUserId;
+    private Instant authorizedAt;
+
     private String releasedByUserId;
     private Instant releasedAt;
+
+    private String clinicalDisclaimer;
 
     private String correctedResultId;
     private String correctionReason;
