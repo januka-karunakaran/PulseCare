@@ -2,6 +2,7 @@ package com.hospital.backend.controller.lis;
 
 import com.hospital.backend.dto.lis.LisCollectSpecimenRequest;
 import com.hospital.backend.model.LabSpecimen;
+import com.hospital.backend.service.lis.LisAccessionService;
 import com.hospital.backend.service.lis.LisBarcodeService;
 import com.hospital.backend.service.lis.LisSpecimenCollectionService;
 import jakarta.validation.Valid;
@@ -18,6 +19,7 @@ public class LisSpecimenController {
 
     private final LisSpecimenCollectionService collectionService;
     private final LisBarcodeService barcodeService;
+    private final LisAccessionService accessionService;
 
     @PostMapping("/orders/{orderId}/collect")
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
@@ -44,5 +46,14 @@ public class LisSpecimenController {
             @RequestParam(required = false) String expectedPatientId
     ) {
         return ResponseEntity.ok(barcodeService.lookupByBarcode(barcodeValue, expectedPatientId));
+    }
+
+    @PostMapping("/{specimenId}/accession")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LAB_TECH')")
+    public ResponseEntity<LabSpecimen> accessionSpecimen(
+            @PathVariable String specimenId,
+            @RequestParam(required = false) String accessionNumber
+    ) {
+        return ResponseEntity.ok(accessionService.accessionSpecimen(specimenId, accessionNumber));
     }
 }
