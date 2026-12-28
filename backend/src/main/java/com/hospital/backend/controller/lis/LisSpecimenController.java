@@ -1,6 +1,7 @@
 package com.hospital.backend.controller.lis;
 
 import com.hospital.backend.dto.lis.LisCollectSpecimenRequest;
+import com.hospital.backend.dto.lis.LisRejectSpecimenRequest;
 import com.hospital.backend.enums.SpecimenStatus;
 import com.hospital.backend.model.LabSpecimen;
 import com.hospital.backend.model.lis.LabSpecimenEvent;
@@ -8,6 +9,7 @@ import com.hospital.backend.service.lis.LisAccessionService;
 import com.hospital.backend.service.lis.LisBarcodeService;
 import com.hospital.backend.service.lis.LisSpecimenCollectionService;
 import com.hospital.backend.service.lis.LisSpecimenLifecycleService;
+import com.hospital.backend.service.lis.LisSpecimenRejectionService;
 import com.hospital.backend.service.lis.LisSpecimenTrackingService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +30,7 @@ public class LisSpecimenController {
     private final LisAccessionService accessionService;
     private final LisSpecimenLifecycleService lifecycleService;
     private final LisSpecimenTrackingService trackingService;
+    private final LisSpecimenRejectionService rejectionService;
 
     @PostMapping("/orders/{orderId}/collect")
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH')")
@@ -97,5 +100,14 @@ public class LisSpecimenController {
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'LAB_TECH', 'PATIENT')")
     public ResponseEntity<List<LabSpecimen>> getSpecimensByPatient(@PathVariable String patientId) {
         return ResponseEntity.ok(trackingService.getByPatient(patientId));
+    }
+
+    @PostMapping("/{specimenId}/reject")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LAB_TECH')")
+    public ResponseEntity<LabSpecimen> rejectSpecimen(
+            @PathVariable String specimenId,
+            @Valid @RequestBody LisRejectSpecimenRequest request
+    ) {
+        return ResponseEntity.ok(rejectionService.rejectSpecimen(specimenId, request));
     }
 }
