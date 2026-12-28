@@ -7,6 +7,7 @@ import Topbar from "../Topbar";
 import { MobileContainer } from "./MobilePrimitives";
 import PatientMobileNav from "./PatientMobileNav";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ConnectionStatusBanner from "./ConnectionStatusBanner";
 import { useLocale } from "@/i18n/LocaleContext";
 import { clearSession, getRefreshToken, getUser } from "@/utils/auth";
 import { logoutUser } from "@/services/authService";
@@ -131,6 +132,8 @@ export default function PatientAppShell({ title, subtitle, children, navSlot }) 
             <LanguageSwitcher />
           </div>
         </div>
+
+        <ConnectionStatusBanner />
 
         <main id="patient-main-content" className="content-area">
           <MobileContainer>{children}</MobileContainer>
