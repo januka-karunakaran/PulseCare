@@ -3,7 +3,7 @@ package com.hospital.backend.controller.interop;
 import com.hospital.backend.model.interop.FhirExchangeRecord;
 import com.hospital.backend.repository.interop.FhirExchangeRecordRepository;
 import com.hospital.backend.service.interop.fhir.FhirExportService;
-import com.hospital.backend.service.interop.fhir.FhirImportService;
+import com.hospital.backend.service.interop.fhir.IdempotentFhirImportService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +19,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class FhirExchangeController {
 
-    private final FhirImportService importService;
+    private final IdempotentFhirImportService importService;
     private final FhirExportService exportService;
     private final FhirExchangeRecordRepository exchangeRepository;
 
@@ -28,9 +28,10 @@ public class FhirExchangeController {
     public ResponseEntity<FhirExchangeRecord> importResource(
             @RequestParam String sourceOrganizationId,
             @RequestParam(required = false) String patientId,
+            @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey,
             @RequestBody Map<String, Object> resource
     ) {
-        return new ResponseEntity<>(importService.importResource(sourceOrganizationId, patientId, resource), HttpStatus.CREATED);
+        return new ResponseEntity<>(importService.importIdempotently(sourceOrganizationId, patientId, idempotencyKey, resource), HttpStatus.CREATED);
     }
 
     @GetMapping("/exchanges")
