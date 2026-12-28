@@ -1,5 +1,6 @@
 package com.hospital.backend.model;
 
+import com.hospital.backend.enums.lis.LisDepartment;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -44,6 +45,20 @@ public class LabTestDefinition {
     private String defaultUnit;
 
     private String referenceRangeMetadata;
+
+    private LisDepartment department;
+
+    private String resultType; // NUMERIC or TEXT
+
+    private String loincCode;
+
+    private Integer expectedTurnaroundMinutes;
+
+    private boolean requiresQc;
+
+    private boolean criticalRuleRequired;
+
+    private String updatedByUserId;
 
     private boolean active;
 
