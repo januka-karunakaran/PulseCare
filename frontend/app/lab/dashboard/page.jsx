@@ -160,6 +160,25 @@ export default function LabDashboard() {
                 </div>
               )}
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
+              <Link href="/lab/catalogue" className="card p-4 hover:border-blue-400 transition">
+                <div className="font-bold text-sm text-slate-800 dark:text-slate-100">Test Catalogue & Ranges</div>
+                <div className="text-xs text-slate-500 mt-1">Manage test definitions, departments &amp; versioned ranges</div>
+              </Link>
+              <Link href="/lab/specimens" className="card p-4 hover:border-blue-400 transition">
+                <div className="font-bold text-sm text-slate-800 dark:text-slate-100">Specimens &amp; Barcodes</div>
+                <div className="text-xs text-slate-500 mt-1">Collection, barcode scan, accessioning &amp; recollection</div>
+              </Link>
+              <Link href="/lab/processing" className="card p-4 hover:border-blue-400 transition">
+                <div className="font-bold text-sm text-slate-800 dark:text-slate-100">Processing &amp; Results</div>
+                <div className="text-xs text-slate-500 mt-1">Worklists, result entry, verification &amp; release</div>
+              </Link>
+              <Link href="/lab/critical-qc" className="card p-4 hover:border-blue-400 transition">
+                <div className="font-bold text-sm text-slate-800 dark:text-slate-100">Critical Alerts, QC &amp; TAT</div>
+                <div className="text-xs text-slate-500 mt-1">Critical acknowledgements, QC gates &amp; analyzer status</div>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

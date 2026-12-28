@@ -17,6 +17,8 @@ import {
   FaCalendarAlt,
   FaHeartbeat,
   FaFlask,
+  FaVial,
+  FaClipboardList,
 } from "react-icons/fa";
 import { clearSession, getRefreshToken, getRole } from "@/utils/auth";
 import { logoutUser } from "@/services/authService";
@@ -60,6 +62,10 @@ const labLinks = [
   { href: "/lab/dashboard", label: "Dashboard", icon: <FaHome /> },
   { section: "Laboratory" },
   { href: "/lab/orders", label: "Work Queue", icon: <FaFlask /> },
+  { href: "/lab/catalogue", label: "Test Catalogue", icon: <FaFileAlt /> },
+  { href: "/lab/specimens", label: "Specimens & Barcodes", icon: <FaVial /> },
+  { href: "/lab/processing", label: "Processing & Results", icon: <FaClipboardList /> },
+  { href: "/lab/critical-qc", label: "Critical & QC", icon: <FaHeartbeat /> },
   { section: "Account" },
   { href: "/profile", label: "Profile", icon: <FaUserCog /> },
 ];
