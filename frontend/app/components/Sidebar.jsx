@@ -41,6 +41,7 @@ const adminLinks = [
   { href: "/admin/billing", label: "Billing", icon: <FaMoneyBillWave /> },
   { href: "/admin/lab-tests", label: "Lab Catalog", icon: <FaFlask /> },
   { href: "/pharmacy/dashboard", label: "Pharmacy Ops", icon: <FaPrescriptionBottleAlt /> },
+  { href: "/interoperability", label: "Interoperability", icon: <FaClipboardList /> },
   { section: "Account" },
   { href: "/profile", label: "Profile", icon: <FaUserCog /> },
 ];
