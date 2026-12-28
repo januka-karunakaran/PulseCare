@@ -8,6 +8,7 @@ import { MobileContainer } from "./MobilePrimitives";
 import PatientMobileNav from "./PatientMobileNav";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ConnectionStatusBanner from "./ConnectionStatusBanner";
+import NotificationCenter from "../NotificationCenter";
 import { useLocale } from "@/i18n/LocaleContext";
 import { clearSession, getRefreshToken, getUser } from "@/utils/auth";
 import { logoutUser } from "@/services/authService";
@@ -112,6 +113,7 @@ export default function PatientAppShell({ title, subtitle, children, navSlot }) 
             {subtitle && <div className="text-[11px] text-slate-500 truncate">{subtitle}</div>}
           </div>
           <div className="flex items-center gap-1">
+            <NotificationCenter />
             <LanguageSwitcher compact />
             <Link
               href="/profile"
