@@ -41,6 +41,7 @@ const adminLinks = [
   { href: "/admin/billing", label: "Billing", icon: <FaMoneyBillWave /> },
   { href: "/admin/lab-tests", label: "Lab Catalog", icon: <FaFlask /> },
   { href: "/pharmacy/dashboard", label: "Pharmacy Ops", icon: <FaPrescriptionBottleAlt /> },
+  { href: "/supply-chain", label: "Supply Chain & Stores", icon: <FaClipboardList /> },
   { href: "/interoperability", label: "Interoperability", icon: <FaClipboardList /> },
   { section: "Account" },
   { href: "/profile", label: "Profile", icon: <FaUserCog /> },
@@ -78,6 +79,7 @@ const pharmacistLinks = [
   { href: "/pharmacy/prescriptions", label: "Prescription Queue", icon: <FaPrescriptionBottleAlt /> },
   { href: "/pharmacy/inventory", label: "Medicine Catalog", icon: <FaFileAlt /> },
   { href: "/pharmacy/batches", label: "Batches & Stock", icon: <FaBed /> },
+  { href: "/supply-chain", label: "Supply Chain & Stores", icon: <FaClipboardList /> },
   { section: "Account" },
   { href: "/profile", label: "Profile", icon: <FaUserCog /> },
 ];
