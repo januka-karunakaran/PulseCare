@@ -83,6 +83,53 @@ public class SupplyChainRequisitionService {
         return requisitionRepository.save(req);
     }
 
+    public SupplyChainRequisition approveRequisition(String facilityId, String id, String actorUserId, String actorRole, String notes) {
+        SupplyChainRequisition req = getById(facilityId, id);
+        if (req.getStatus() != RequisitionStatus.SUBMITTED) {
+            throw new IllegalStateException("Only SUBMITTED requisitions can be approved");
+        }
+        if (actorUserId != null && actorUserId.equalsIgnoreCase(req.getRequestedByUserId())) {
+            throw new SecurityException("Segregation of duties violation: requester cannot approve their own requisition");
+        }
+        Instant now = Instant.now();
+        req.setStatus(RequisitionStatus.APPROVED);
+        req.setApprovedByUserId(actorUserId);
+        req.setApprovedAt(now);
+        req.setUpdatedAt(now);
+        req.getApprovalHistory().add(SupplyChainRequisition.ApprovalAuditEvent.builder()
+                .stage("FINAL_APPROVAL")
+                .action("APPROVED")
+                .actorUserId(actorUserId)
+                .actorRole(actorRole)
+                .notes(notes != null ? notes : "Approved")
+                .occurredAt(now)
+                .build());
+        return requisitionRepository.save(req);
+    }
+
+    public SupplyChainRequisition rejectRequisition(String facilityId, String id, String actorUserId, String actorRole, String reason) {
+        if (reason == null || reason.isBlank()) {
+            throw new IllegalArgumentException("Rejection reason is required");
+        }
+        SupplyChainRequisition req = getById(facilityId, id);
+        if (req.getStatus() != RequisitionStatus.SUBMITTED) {
+            throw new IllegalStateException("Only SUBMITTED requisitions can be rejected");
+        }
+        Instant now = Instant.now();
+        req.setStatus(RequisitionStatus.REJECTED);
+        req.setRejectionReason(reason.trim());
+        req.setUpdatedAt(now);
+        req.getApprovalHistory().add(SupplyChainRequisition.ApprovalAuditEvent.builder()
+                .stage("FINAL_APPROVAL")
+                .action("REJECTED")
+                .actorUserId(actorUserId)
+                .actorRole(actorRole)
+                .notes(reason.trim())
+                .occurredAt(now)
+                .build());
+        return requisitionRepository.save(req);
+    }
+
     public SupplyChainRequisition getById(String facilityId, String id) {
         String tenant = normalizeFacility(facilityId);
         SupplyChainRequisition req = requisitionRepository.findById(id)

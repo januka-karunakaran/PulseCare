@@ -48,4 +48,26 @@ public class SupplyChainRequisitionController {
                 : "STAFF";
         return ResponseEntity.ok(requisitionService.submitRequisition(facilityId, id, actor, role));
     }
+
+    @PostMapping("/{id}/approve")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<SupplyChainRequisition> approve(
+            @RequestHeader(value = "X-Facility-Id", required = false, defaultValue = "DEFAULT") String facilityId,
+            @PathVariable String id,
+            @RequestParam(required = false) String notes,
+            Authentication auth) {
+        String actor = auth != null ? auth.getName() : "SYSTEM";
+        return ResponseEntity.ok(requisitionService.approveRequisition(facilityId, id, actor, "ROLE_ADMIN", notes));
+    }
+
+    @PostMapping("/{id}/reject")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<SupplyChainRequisition> reject(
+            @RequestHeader(value = "X-Facility-Id", required = false, defaultValue = "DEFAULT") String facilityId,
+            @PathVariable String id,
+            @RequestParam String reason,
+            Authentication auth) {
+        String actor = auth != null ? auth.getName() : "SYSTEM";
+        return ResponseEntity.ok(requisitionService.rejectRequisition(facilityId, id, actor, "ROLE_ADMIN", reason));
+    }
 }
