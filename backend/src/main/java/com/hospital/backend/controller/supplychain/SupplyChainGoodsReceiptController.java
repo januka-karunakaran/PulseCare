@@ -33,4 +33,16 @@ public class SupplyChainGoodsReceiptController {
         String actor = auth != null ? auth.getName() : "SYSTEM";
         return ResponseEntity.ok(grnService.recordReceipt(facilityId, req, actor));
     }
+
+    @PostMapping("/{id}/inspect")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIST')")
+    public ResponseEntity<SupplyChainGoodsReceipt> inspect(
+            @RequestHeader(value = "X-Facility-Id", required = false, defaultValue = "DEFAULT") String facilityId,
+            @PathVariable String id,
+            @RequestBody List<SupplyChainGoodsReceipt.GoodsReceiptLine> lines,
+            @RequestParam(required = false) String notes,
+            Authentication auth) {
+        String actor = auth != null ? auth.getName() : "SYSTEM";
+        return ResponseEntity.ok(grnService.inspectReceipt(facilityId, id, lines, notes, actor));
+    }
 }

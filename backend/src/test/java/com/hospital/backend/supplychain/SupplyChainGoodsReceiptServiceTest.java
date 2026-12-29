@@ -1,6 +1,7 @@
 package com.hospital.backend.supplychain;
 
 import com.hospital.backend.enums.GoodsReceiptStatus;
+import com.hospital.backend.enums.InspectionOutcome;
 import com.hospital.backend.enums.PurchaseOrderStatus;
 import com.hospital.backend.model.supplychain.SupplyChainGoodsReceipt;
 import com.hospital.backend.model.supplychain.SupplyChainPurchaseOrder;
@@ -59,8 +60,18 @@ class SupplyChainGoodsReceiptServiceTest {
                 .build();
 
         SupplyChainGoodsReceipt saved = service.recordReceipt("FAC-1", okReq, "clerk-1");
+        saved.setId("grn-1");
         assertEquals(GoodsReceiptStatus.RECEIVED, saved.getStatus());
         assertFalse(saved.isPostedToStock());
         assertEquals("loc-central", saved.getReceivingLocationId());
+
+        when(grnRepository.findById("grn-1")).thenReturn(Optional.of(saved));
+        SupplyChainGoodsReceipt.GoodsReceiptLine inspectedLine = SupplyChainGoodsReceipt.GoodsReceiptLine.builder()
+                .itemId("item-1").acceptedQuantity(new BigDecimal("4"))
+                .rejectedQuantity(new BigDecimal("1")).damagedQuantity(new BigDecimal("1"))
+                .discrepancyNotes("1 crushed carton, 1 short").build();
+        SupplyChainGoodsReceipt inspected = service.inspectReceipt("FAC-1", "grn-1", List.of(inspectedLine), "Partial damage", "qa-1");
+        assertEquals(GoodsReceiptStatus.VERIFIED, inspected.getStatus());
+        assertEquals(InspectionOutcome.QUARANTINED, inspected.getLines().get(0).getInspectionOutcome());
     }
 }
