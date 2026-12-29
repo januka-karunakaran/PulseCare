@@ -1,6 +1,7 @@
 package com.hospital.backend.service.supplychain;
 
 import com.hospital.backend.enums.GoodsReceiptStatus;
+import com.hospital.backend.enums.InspectionOutcome;
 import com.hospital.backend.enums.PurchaseOrderStatus;
 import com.hospital.backend.model.supplychain.SupplyChainGoodsReceipt;
 import com.hospital.backend.model.supplychain.SupplyChainPurchaseOrder;
@@ -70,6 +71,52 @@ public class SupplyChainGoodsReceiptService {
                 .postedToStock(false)
                 .idempotencyKey(req.getIdempotencyKey() != null ? req.getIdempotencyKey().trim() : null)
                 .build());
+    }
+
+    public SupplyChainGoodsReceipt inspectReceipt(
+            String facilityId,
+            String id,
+            List<SupplyChainGoodsReceipt.GoodsReceiptLine> inspectedLines,
+            String inspectionNotes,
+            String actorUserId) {
+        SupplyChainGoodsReceipt grn = getById(facilityId, id);
+        if (grn.isPostedToStock()) {
+            throw new IllegalStateException("Cannot re-inspect a receipt already posted to stock");
+        }
+        if (inspectedLines == null || inspectedLines.size() != grn.getLines().size()) {
+            throw new IllegalArgumentException("Inspected lines must match receipt lines");
+        }
+        boolean anyAccepted = false;
+        for (int i = 0; i < grn.getLines().size(); i++) {
+            SupplyChainGoodsReceipt.GoodsReceiptLine original = grn.getLines().get(i);
+            SupplyChainGoodsReceipt.GoodsReceiptLine inspected = inspectedLines.get(i);
+            BigDecimal acc = inspected.getAcceptedQuantity() != null ? inspected.getAcceptedQuantity() : BigDecimal.ZERO;
+            BigDecimal rej = inspected.getRejectedQuantity() != null ? inspected.getRejectedQuantity() : BigDecimal.ZERO;
+            BigDecimal dmg = inspected.getDamagedQuantity() != null ? inspected.getDamagedQuantity() : BigDecimal.ZERO;
+            if (acc.compareTo(BigDecimal.ZERO) < 0 || rej.compareTo(BigDecimal.ZERO) < 0 || dmg.compareTo(BigDecimal.ZERO) < 0) {
+                throw new IllegalArgumentException("Inspection quantities cannot be negative");
+            }
+            if (acc.add(rej).add(dmg).compareTo(original.getReceivedQuantity()) != 0) {
+                throw new IllegalArgumentException("Accepted + rejected + damaged must equal receivedQuantity for item " + original.getItemId());
+            }
+            original.setAcceptedQuantity(acc);
+            original.setRejectedQuantity(rej);
+            original.setDamagedQuantity(dmg);
+            original.setDiscrepancyNotes(inspected.getDiscrepancyNotes());
+            if (acc.compareTo(BigDecimal.ZERO) > 0) anyAccepted = true;
+            if (rej.compareTo(BigDecimal.ZERO) == 0 && dmg.compareTo(BigDecimal.ZERO) == 0) {
+                original.setInspectionOutcome(InspectionOutcome.PASSED);
+            } else if (acc.compareTo(BigDecimal.ZERO) == 0) {
+                original.setInspectionOutcome(InspectionOutcome.FAILED);
+            } else {
+                original.setInspectionOutcome(InspectionOutcome.QUARANTINED);
+            }
+        }
+        grn.setInspectionNotes(inspectionNotes);
+        grn.setInspectedByUserId(actorUserId);
+        grn.setInspectedAt(Instant.now());
+        grn.setStatus(anyAccepted ? GoodsReceiptStatus.VERIFIED : GoodsReceiptStatus.REJECTED);
+        return grnRepository.save(grn);
     }
 
     public SupplyChainGoodsReceipt getById(String facilityId, String id) {
