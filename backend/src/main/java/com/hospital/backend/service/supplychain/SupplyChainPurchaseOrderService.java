@@ -86,6 +86,71 @@ public class SupplyChainPurchaseOrderService {
                 .build());
     }
 
+    public SupplyChainPurchaseOrder submitForApproval(String facilityId, String id, String actorUserId) {
+        SupplyChainPurchaseOrder po = getById(facilityId, id);
+        if (po.getStatus() != PurchaseOrderStatus.DRAFT) {
+            throw new IllegalStateException("Only DRAFT purchase orders can be submitted");
+        }
+        Instant now = Instant.now();
+        po.setStatus(PurchaseOrderStatus.SUBMITTED);
+        po.setUpdatedAt(now);
+        po.getHistory().add(SupplyChainPurchaseOrder.PoAuditEvent.builder()
+                .action("SUBMITTED").actorUserId(actorUserId).notes("Submitted for PO approval").occurredAt(now).build());
+        return poRepository.save(po);
+    }
+
+    public SupplyChainPurchaseOrder approvePurchaseOrder(String facilityId, String id, String actorUserId) {
+        SupplyChainPurchaseOrder po = getById(facilityId, id);
+        if (po.getStatus() != PurchaseOrderStatus.SUBMITTED) {
+            throw new IllegalStateException("Only SUBMITTED purchase orders can be approved");
+        }
+        if (actorUserId != null && actorUserId.equalsIgnoreCase(po.getCreatedByUserId())) {
+            throw new SecurityException("Segregation of duties violation: PO creator cannot approve own PO");
+        }
+        Instant now = Instant.now();
+        po.setStatus(PurchaseOrderStatus.APPROVED);
+        po.setApprovedByUserId(actorUserId);
+        po.setApprovedAt(now);
+        po.setUpdatedAt(now);
+        po.getHistory().add(SupplyChainPurchaseOrder.PoAuditEvent.builder()
+                .action("APPROVED").actorUserId(actorUserId).notes("PO approved").occurredAt(now).build());
+        return poRepository.save(po);
+    }
+
+    public SupplyChainPurchaseOrder rejectPurchaseOrder(String facilityId, String id, String actorUserId, String reason) {
+        if (reason == null || reason.isBlank()) {
+            throw new IllegalArgumentException("Rejection reason is required");
+        }
+        SupplyChainPurchaseOrder po = getById(facilityId, id);
+        if (po.getStatus() != PurchaseOrderStatus.SUBMITTED) {
+            throw new IllegalStateException("Only SUBMITTED purchase orders can be rejected");
+        }
+        Instant now = Instant.now();
+        po.setStatus(PurchaseOrderStatus.REJECTED);
+        po.setUpdatedAt(now);
+        po.getHistory().add(SupplyChainPurchaseOrder.PoAuditEvent.builder()
+                .action("REJECTED").actorUserId(actorUserId).notes(reason.trim()).occurredAt(now).build());
+        return poRepository.save(po);
+    }
+
+    public SupplyChainPurchaseOrder issuePurchaseOrder(String facilityId, String id, String actorUserId) {
+        SupplyChainPurchaseOrder po = getById(facilityId, id);
+        if (po.getStatus() != PurchaseOrderStatus.APPROVED) {
+            throw new IllegalStateException("Only APPROVED purchase orders can be issued");
+        }
+        Instant now = Instant.now();
+        po.setIssuedAt(now);
+        po.setSupplierDispatchStatus("NOT_CONFIGURED");
+        po.setUpdatedAt(now);
+        po.getHistory().add(SupplyChainPurchaseOrder.PoAuditEvent.builder()
+                .action("ISSUED")
+                .actorUserId(actorUserId)
+                .notes("PO issued internally; external supplier communication channel NOT_CONFIGURED")
+                .occurredAt(now)
+                .build());
+        return poRepository.save(po);
+    }
+
     public SupplyChainPurchaseOrder getById(String facilityId, String id) {
         String tenant = normalizeFacility(facilityId);
         SupplyChainPurchaseOrder po = poRepository.findById(id)

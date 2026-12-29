@@ -12,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -41,10 +42,19 @@ class SupplyChainPurchaseOrderServiceTest {
         when(poRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
         SupplyChainPurchaseOrder po = service.createPurchaseOrder("FAC-1", req, "buyer-1");
+        po.setId("po-1");
         assertEquals(PurchaseOrderStatus.DRAFT, po.getStatus());
         assertEquals(new BigDecimal("5000.00"), po.getSubtotalLkr());
         assertEquals(new BigDecimal("750.00"), po.getTaxTotalLkr());
         assertEquals(new BigDecimal("5750.00"), po.getGrandTotalLkr());
         assertEquals("NOT_CONFIGURED", po.getSupplierDispatchStatus());
+
+        when(poRepository.findById("po-1")).thenReturn(Optional.of(po));
+        service.submitForApproval("FAC-1", "po-1", "buyer-1");
+        assertThrows(SecurityException.class, () -> service.approvePurchaseOrder("FAC-1", "po-1", "buyer-1"));
+        service.approvePurchaseOrder("FAC-1", "po-1", "director-1");
+        SupplyChainPurchaseOrder issued = service.issuePurchaseOrder("FAC-1", "po-1", "buyer-1");
+        assertNotNull(issued.getIssuedAt());
+        assertEquals("NOT_CONFIGURED", issued.getSupplierDispatchStatus());
     }
 }
