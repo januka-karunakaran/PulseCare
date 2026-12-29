@@ -51,5 +51,12 @@ class SupplyChainRequisitionServiceTest {
         SupplyChainRequisition submitted = service.submitRequisition("FAC-1", "req-1", "tech-1", "LAB_TECH");
         assertEquals(RequisitionStatus.SUBMITTED, submitted.getStatus());
         assertEquals(1, submitted.getApprovalHistory().size());
+
+        assertThrows(SecurityException.class, () ->
+                service.approveRequisition("FAC-1", "req-1", "tech-1", "ADMIN", "self approve"));
+
+        SupplyChainRequisition approved = service.approveRequisition("FAC-1", "req-1", "admin-2", "ADMIN", "Verified");
+        assertEquals(RequisitionStatus.APPROVED, approved.getStatus());
+        assertEquals(2, approved.getApprovalHistory().size());
     }
 }
